@@ -1,0 +1,36 @@
+﻿CarroID;Marca;Modelo;Ano;Cor;Combustivel;Quilometros;Preco;DataVenda;Concessionario;Email_Cliente
+1;Toyota;Corolla;2019;Branco;Gasolina;45000;18500.00;2023-03-15;Lisboa;joao.silva@email.com
+2;Toyota;Corolla;2019;Branco;Gasolina;45000;18500.00;2023-03-15;Lisboa;maria.santos@email.com
+3;Volkswagen;Golf;2020;Preto;Diesel;62000;21900.50;2023-04-02;Porto;pedro.costa@email.com
+4;Volkswagen;Golf;2020;Preto;Diesel;62000;21900.50;2023-04-02;Porto;pedro.costa@email.com
+5;BMW;Série 3;2018;Azul;Diesel;98000;24500.00;2023-05-10;Braga;NULL
+6;BMW;Série 3;2018;Azul;Diesel;98000;24500.00;2023-05-10;Braga;NULL
+7;Mercedes-Benz;Classe A;2021;Cinzento;Gasolina;30000;31000.00;2023-06-21;Lisboa;rui.alves@email.com
+8;Mercedes-Benz;Classe A;2021;Cinzento;Gasolina;30000;31000.00;2023-06-21;Lisboa;rui.alves@email.com
+9;Renault;Clio;2017;Vermelho;Gasolina;120000;8900.00;2023-07-05;Coimbra;sofia.lopes@email.com
+10;Renault;Clio;2017;Vermelho;Gasolina;NULL;NULL;NULL;Coimbra;sofia.lopes@email.com
+11;Peugeot;208;2022;Branco;Elétrico;15000;27500.00;2023-08-14;Faro;tiago.martins@email.com
+12;Peugeot;208;2022;Branco;Elétrico;15000;27500.00;2023-08-14;Faro;tiago.martins@email.com
+13;Citroën;C3;2016;Verde;Diesel;NULL;7200.00;2023-08-30;Lisboa;carla.gomes@email.com
+14;Citroën;C3;2016;Verde;Diesel;NULL;7200.00;2023-08-30;Lisboa;carla.gomes@email.com
+15;Ford;Focus;NULL;Prata;Diesel;85000;9500.00;2023-09-12;Porto;nuno.reis@email.com
+16;Ford;Focus;NULL;Prata;Diesel;85000;9500.00;2023-09-12;Porto;nuno.reis@email.com
+17;Fiat;500;2019;Amarelo;Gasolina;NULL;11000.00;2023-09-25;Setúbal;ines.pinto@email.com
+18;Fiat;500;2019;Amarelo;Gasolina;22000;NULL;NULL;Setúbal;ines.pinto@email.com
+19;Opel;Corsa;2020;Preto;Gasolina;40000;NULL;2023-10-03;Braga;hugo.dias@email.com
+20;Opel;Corsa;2020;Preto;Gasolina;40000;NULL;2023-10-03;Braga;hugo.dias@email.com
+21;Audi;A3;2019;Branco;Diesel;70000;23800.00;2023-10-18;Lisboa;paula.sousa@email.com
+22;Audi;A3;2019;Branco;Diesel;70000;23800.00;2023-10-18;Lisboa;paula.sousa@email.com
+23;Seat;Ibiza;2018;Azul;Gasolina;88000;10900.00;2023-11-07;Évora;marco.neves@email.com
+24;Seat;Ibiza;2018;Azul;Gasolina;88000;10900.00;2023-11-07;Évora;marco.neves@email.com
+25;Nissan;Leaf;2020;Cinzento;Elétrico;35000;19900.00;2023-11-20;Porto;lucia.matos@email.com
+26;Nissan;Leaf;2020;Cinzento;Elétrico;35000;19900.00;2023-11-20;Porto;lucia.matos@email.com
+27;Hyundai;Tucson;2021;Preto;Híbrido;28000;29900.00;2023-12-01;Lisboa;andre.cruz@email.com
+28;Hyundai;Tucson;2021;Preto;Híbrido;28000;29900.00;2023-12-01;Lisboa;andre.cruz@email.com
+29;Kia;Sportage;2022;Branco;Híbrido;NULL;NULL;2023-12-12;Porto;NULL
+30;Mazda;CX-5;2019;Vermelho;Gasolina;NULL;NULL;NULL;Braga;vera.rocha@email.com
+31;Honda;Civic;2018;Preto;Gasolina;76000;14900.00;NULL;Faro;bruno.lima@email.com
+32;Skoda;Octavia;2020;Cinzento;Diesel;60000;19500.00;2024-01-09;Coimbra;rita.melo@email.com
+33;Tesla;Model 3;2021;Branco;Elétrico;25000;38900.00;2024-01-22;Lisboa;diogo.pires@email.com
+34;Tesla;Model 3;2021;Branco;Elétrico;25000;38900.00;2024-01-22;Lisboa;diogo.pires@email.com
+35;Volvo;XC40;2020;Azul;Diesel;66000;26500.00;2024-02-05;Porto;elisa.faria@email.com
