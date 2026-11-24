@@ -180,10 +180,6 @@ Linhas no CSV rejeitados:  21
 
   
 
-Consulta o [relatório completo](docs/relatorio_etl_carros.md) para o detalhe de cada registo problemático.
-
-  
-
 ---
 
   
