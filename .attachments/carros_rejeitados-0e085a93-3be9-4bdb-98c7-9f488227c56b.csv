@@ -1,0 +1,22 @@
+﻿ID;Marca;Modelo;Ano;Cor;Combustivel;Quilometros;Preco;DataVenda;Concessionario;Email_Cliente;MotivoRejeicao
+2; toyota ;COROLLA;2019;branco;gasolina;45.000 km;€18.500;15/03/2023;lisboa ;maria.santos@email.com;Duplicado do ID 1
+4;VW;golf;2020;PRETO;diesel;62 000;21.900,50;02/04/2023;PORTO;pedro.costa@email.com;Duplicado do ID 3
+6;bmw;Série 3;2018;azul;Gasóleo;98000 km;24500;10-05-2023;braga;;Duplicado do ID 5
+8;Mercedes;Classe A;2021;Cinza;Gasolina;30000;31000,00;2023-06-21;Lisboa;rui.alves@email.com;Duplicado do ID 7
+10;Renault;Clio;2017;Vermelho;Gasolina;-120000;-8900,00;2023-07-32;Coimbra;sofia.lopes@email.com;"Quilómetros negativos; Preço não positivo; Data inválida"
+12;PEUGEOT;208;2022;branco;Elétrico;15.000;27.500,00;14/08/2023;faro;tiago.martins@email.com;Duplicado do ID 11
+14;Citroen;c3;2016;verde;Diesel;N/A;7200,00;30/08/2023;Lisboa;carla.gomes@email.com;Duplicado do ID 13
+15;Ford;Focus;1899;Prata;Diesel;85000;9500,00;2023-09-12;Porto;nuno.reis@email.com;Ano fora do intervalo
+16;Ford;Focus;2030;Prata;Diesel;85000;9500,00;2023-09-12;Porto;nuno.reis@email.com;Ano fora do intervalo
+17;Fiat;500;2019;Amarelo;Gasolina;-500;11000,00;2023-09-25;Setúbal;ines.pinto@email.com;Quilómetros negativos
+18;Fiat;500;2019;amarelo;gasolina;22000;-11000,00;32/09/2023;Setubal;ines.pinto@email.com;"Preço não positivo; Data inválida"
+19;Opel;Corsa;2020;Preto;Gasolina;40000;0;2023-10-03;Braga;hugo.dias@email.com;Preço não positivo
+20;Opel;Corsa;2020;Preto;Gasolina;40000;abc;03/10/2023;Braga;hugo.dias@email.com;Preço inválido
+22;AUDI;a3;2019;BRANCO;Diesel;70000;23800,00;18/10/2023;lisboa;paula.sousa@email.com;Duplicado do ID 21
+24;SEAT;Ibiza;2018;Azul;Gasolina;88000;10900,00;07/11/2023;Evora;marco.neves@email.com;Duplicado do ID 23
+26;nissan;LEAF;2020;cinzento;Eletrico;35000;19900,00;20/11/2023;porto;lucia.matos@email.com;Duplicado do ID 25
+28;Hyundai;Tucson;2021;Preto;Hibrido;28000;29900,00;01/12/2023;Lisboa;andre.cruz@email.com;Duplicado do ID 27
+29;Kia;Sportage;2022;Branco;Híbrido;;;2023-12-12;Porto;;Preço em falta
+30;Mazda;CX-5;2019;Vermelho;Gasolina;-54000;-22500,00;31/02/2023;Braga;vera.rocha@email.com;"Quilómetros negativos; Preço não positivo; Data inválida"
+31;Honda;Civic;2018;Preto;Gasolina;76000;14900,00;2023-13-05;Faro;bruno.lima@email.com;Data inválida
+34;tesla;model 3;2021;branco;eletrico;25000;38900,00;22/01/2024;lisboa;diogo.pires@email.com;Duplicado do ID 33
