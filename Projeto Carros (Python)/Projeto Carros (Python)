@@ -1,0 +1,179 @@
+import re
+import sys
+import unicodedata
+from datetime import date
+from pathlib import Path
+
+import pandas as pd
+
+ENTRADA = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("dados/Carros.csv")
+SAIDA = Path(sys.argv[2]) if len(sys.argv) > 2 else ENTRADA.parent
+ANO_MIN, ANO_MAX = 1990, date.today().year
+
+
+def sem_acentos(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
+
+def chave(s):
+    return re.sub(r"\s+", " ", sem_acentos(s).strip().lower())
+
+
+MARCAS = {"vw": "Volkswagen", "volkswagen": "Volkswagen", "mercedes": "Mercedes-Benz",
+          "mercedes-benz": "Mercedes-Benz", "citroen": "Citroën", "bmw": "BMW"}
+COMBUSTIVEIS = {"gasolina": "Gasolina", "diesel": "Diesel", "gasoleo": "Diesel",
+                "eletrico": "Elétrico", "electrico": "Elétrico", "hibrido": "Híbrido"}
+CORES = {"cinza": "Cinzento"}
+LOJAS = {"setubal": "Setúbal", "evora": "Évora"}
+
+
+def limpar_marca(s):
+    k = chave(s)
+    return MARCAS.get(k, k.title()) if k else None
+
+
+def limpar_modelo(s):
+    k = chave(s)
+    if not k:
+        return None
+    if k == "serie 3":
+        return "Série 3"
+    if " " not in k and len(k) <= 4 and any(c.isdigit() for c in k):
+        return k.upper()          # A3, C3, XC40, CX-5, 208, 500
+    return k.title()
+
+
+def limpar_cor(s):
+    k = chave(s)
+    return CORES.get(k, k.title()) if k else None
+
+
+def limpar_loja(s):
+    k = chave(s)
+    return LOJAS.get(k, k.title()) if k else None
+
+
+def limpar_km(s):
+    t = s.strip().lower().replace("km", "")
+    t = re.sub(r"[\s.]", "", t)
+    if t in ("", "n/a"):
+        return None, None
+    if not re.fullmatch(r"-?\d+", t):
+        return None, "Quilómetros inválidos"
+    v = int(t)
+    return (None, "Quilómetros negativos") if v < 0 else (v, None)
+
+
+def limpar_preco(s):
+    t = s.strip().replace("€", "").replace(" ", "")
+    if t == "":
+        return None, "Preço em falta"
+    if "," in t:
+        t = t.replace(".", "").replace(",", ".")
+    elif re.fullmatch(r"-?\d{1,3}(\.\d{3})+", t):
+        t = t.replace(".", "")
+    try:
+        v = float(t)
+    except ValueError:
+        return None, "Preço inválido"
+    return (None, "Preço não positivo") if v <= 0 else (round(v, 2), None)
+
+
+def limpar_ano(s):
+    try:
+        v = int(s.strip())
+    except ValueError:
+        return None, "Ano inválido"
+    return (v, None) if ANO_MIN <= v <= ANO_MAX else (None, "Ano fora do intervalo")
+
+
+def limpar_data(s):
+    t = s.strip()
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", t)
+    if m:
+        a, mm, d = map(int, m.groups())
+    else:
+        m = re.fullmatch(r"(\d{2})[/-](\d{2})[/-](\d{4})", t)
+        if not m:
+            return None, "Data em formato desconhecido"
+        d, mm, a = map(int, m.groups())
+    try:
+        return date(a, mm, d).isoformat(), None
+    except ValueError:
+        return None, "Data inválida"
+
+
+def limpar_email(s):
+    t = s.strip().lower()
+    if t == "":
+        return None, False
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", t):
+        return None, True          # email inválido -> fica NULL
+    return t, False
+
+
+df = pd.read_csv(ENTRADA, sep=";", dtype=str, keep_default_na=False, encoding="utf-8-sig")
+
+tratados, rejeitados, vistos = [], [], {}
+emails_invalidos = 0
+
+for _, r in df.iterrows():
+    motivos = []
+    try:
+        carro_id = int(r["ID"].strip())
+    except ValueError:
+        carro_id = None
+        motivos.append("ID inválido")
+
+    ano, e = limpar_ano(r["Ano"]);          motivos += [e] if e else []
+    km, e = limpar_km(r["Quilometros"]);    motivos += [e] if e else []
+    preco, e = limpar_preco(r["Preco"]);    motivos += [e] if e else []
+    data, e = limpar_data(r["DataVenda"]);  motivos += [e] if e else []
+    comb = COMBUSTIVEIS.get(chave(r["Combustivel"]))
+    if comb is None:
+        motivos.append("Combustível desconhecido")
+    email, invalido = limpar_email(r["Email_Cliente"])
+    emails_invalidos += invalido
+
+    linha = {
+        "CarroID": carro_id, "Marca": limpar_marca(r["Marca"]), "Modelo": limpar_modelo(r["Modelo"]),
+        "Ano": ano, "Cor": limpar_cor(r["Cor"]), "Combustivel": comb, "Quilometros": km,
+        "Preco": preco, "DataVenda": data, "Concessionario": limpar_loja(r["Concessionario"]),
+        "Email_Cliente": email,
+    }
+
+    # Adiciona sempre ao ficheiro tratado (erros já estão como None -> viram NULL)
+    tratados.append(linha)
+
+    # Regista no ficheiro de rejeitados caso tenha algum erro ou seja duplicado
+    if motivos:
+        rejeitados.append({**r.to_dict(), "MotivoRejeicao": "; ".join(motivos)})
+        continue
+
+    k = (linha["Marca"], linha["Modelo"], ano, km, preco, data, linha["Concessionario"])
+    if k in vistos:
+        rejeitados.append({**r.to_dict(), "MotivoRejeicao": f"Duplicado do ID {vistos[k]}"})
+        continue
+    vistos[k] = carro_id
+
+tratado = pd.DataFrame(tratados)
+tratado["CarroID"] = tratado["CarroID"].astype("Int64")
+tratado["Ano"] = tratado["Ano"].astype("Int64")
+tratado["Quilometros"] = tratado["Quilometros"].astype("Int64")
+
+rej = pd.DataFrame(rejeitados)
+
+SAIDA.mkdir(parents=True, exist_ok=True)
+tratado.to_csv(SAIDA / "carros_tratado.csv", sep=";", index=False, encoding="utf-8-sig", float_format="%.2f", na_rep="NULL")
+rej.to_csv(SAIDA / "carros_rejeitados.csv", sep=";", index=False, encoding="utf-8-sig")
+
+dups = rej["MotivoRejeicao"].str.startswith("Duplicado").sum() if not rej.empty else 0
+print(f"Linhas lidas:              {len(df)}")
+print(f"Linhas tratadas (saída):   {len(tratado)}")
+print(f"Rejeitadas (inválidas):    {len(rej) - dups}")
+print(f"Duplicados identificados:  {dups}")
+print(f"Emails inválidos -> NULL:  {emails_invalidos}")
+if not rej.empty:
+    print("\nMotivos de rejeição:")
+    print(rej["MotivoRejeicao"].str.replace(r"Duplicado do ID \d+", "Duplicado", regex=True)
+          .value_counts().to_string())
