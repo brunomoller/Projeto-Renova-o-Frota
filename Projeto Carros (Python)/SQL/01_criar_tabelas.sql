@@ -6,7 +6,6 @@ GO
 CREATE SCHEMA stg;
 GO
 
--- Staging: tudo em texto, para o SSIS nunca falhar na leitura
 CREATE TABLE stg.Carros (
     ID              NVARCHAR(50),
     Marca           NVARCHAR(100),
@@ -21,7 +20,6 @@ CREATE TABLE stg.Carros (
     Email_Cliente   NVARCHAR(200)
 );
 
--- Destino: dados limpos e com os tipos corretos
 CREATE TABLE dbo.Carros (
     CarroID         INT            NOT NULL PRIMARY KEY,
     Marca           NVARCHAR(50)   NOT NULL,
@@ -37,7 +35,6 @@ CREATE TABLE dbo.Carros (
     DataCarga       DATETIME2      NOT NULL DEFAULT SYSDATETIME()
 );
 
--- Rejeitados: linhas originais + motivo
 CREATE TABLE dbo.Carros_Rejeitados (
     ID              NVARCHAR(50),
     Marca           NVARCHAR(100),
