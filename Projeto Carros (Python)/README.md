@@ -52,7 +52,7 @@ BI-Estagio/
 
 ├── sql/
 
-│   └── 01_criar_tabelas.sql        ← script de criação das tabelas (SQL Server)
+│   └── Script_Carros.sql        ← script de criação das tabelas (SQL Server)
 
 ├── ssis/                           ← pacote SSIS (a desenvolver)
 
@@ -190,7 +190,7 @@ Linhas no CSV rejeitados:  21
 
 - [ ] Reproduzir o ETL num pacote SSIS no Visual Studio 2022.
 
-- [ ] Criar as tabelas SQL Server (`stg.Carros`, `dbo.Carros`, `dbo.Carros_Rejeitados`).
+- [ ] Criar as tabelas SQL Server (`stg.vendas`, `Vendas_Validas`, `Vendas_Rejeitadas`).
 
 - [ ] Publicar o pacote no catálogo SSISDB e agendar com o SQL Server Agent.
 
