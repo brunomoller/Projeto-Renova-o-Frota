@@ -1,7 +1,12 @@
-# ETL Vendas de Carros (SQL Server + SSIS)
+# Projeto ETL – Vendas de Carros
 
-Projeto ETL que lê um CSV de vendas de carros com dados sujos, carrega-o para uma tabela de staging no SQL Server, trata e valida os registos, e separa-os em **válidos** e **rejeitados** (com o motivo).
+Ferramentas: SQL Server, Visual Studio (SSIS)
+Autor: Bruno Möller
+Data: 2 de dezembro de 2026
 
+## Objetivo
+
+Construir um processo ETL completo que lê um ficheiro CSV de vendas de carros com dados sujos, carrega-o para uma tabela de staging no SQL Server, trata e valida os registos, grava os registos válidos numa tabela final e os rejeitados numa tabela própria (com o motivo), e por fim exporta os resultados para ficheiros.
 ```
 CSV  ->  stg_Vendas  ->  tratamento/validação  ->  Vendas_Limpa
                                                ->  Vendas_Rejeitadas
