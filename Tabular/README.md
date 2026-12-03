@@ -54,21 +54,15 @@ BI-Estágio/
 ### 1. Atualização do Dashboard com `Vendas_Validas`
 Atualização do relatório interativo alimentado pelos registos validados no processo de ETL, apresentando os principais indicadores comerciais (**€ 11.876.175,03** em vendas totais, **€ 25.817,77** de ticket médio, **460** viaturas vendidas e **16** clientes), evolução mensal, ranking Top 10 modelos e distribuição por regiões de Portugal.
 
-![Dashboard Power BI](docs/imagens/01_dashboard_powerbi.png)
-
 ---
 
 ### 2. Ligação ao Tabular Editor 2.29
 Conexão direta entre a instância local do Power BI Desktop (`Dashboard_Vendas_Validas.pbix`) e o **Tabular Editor 2.29**, separando estruturalmente a tabela de dados (`Vendas_Validas`), a tabela dedicada de métricas (`Medidas DAX`) e o grupo de cálculo (`Inteligência Temporal`).
 
-![Ligação Tabular Editor](docs/imagens/02_ligacao_tabular.png)
-
 ---
 
 ### 3. Higienização de Metadados (`Summarize By: None`)
 Alteração da propriedade de sumarização padrão (*Summarize By*) de `Sum` para **`None`** nas colunas numéricas descritivas (`NumVenda`, `Ano` e `Quilometros`), eliminando o risco de somas acidentais nos relatórios.
-
-![Alteração Summarize By](docs/imagens/03_summarize_none.png)
 
 ---
 
@@ -78,42 +72,30 @@ Criação de três novas métricas analíticas orientadas ao negócio automóvel
 * `Média Vendas p/ Vendedor`
 * `Vendas p/ Cliente`
 
-![Novas Medidas DAX](docs/imagens/04_novas_medidas.png)
-
 ---
 
 ### 5. Inteligência Temporal Dinâmica (`Calculation Group`)
 Implementação do grupo de cálculo **`Inteligência Temporal`** utilizando a função `SELECTEDMEASURE()` e a coluna `DataVenda`, com três itens reutilizáveis (`Atual`, `Acumulado (YTD)` e `YoY`). Permite aplicar comparações temporais dinâmicas a qualquer métrica sem duplicar fórmulas DAX.
-
-![Calculation Group Inteligência Temporal](docs/imagens/05_calculation_group.png)
 
 ---
 
 ### 6. Organização do Painel de Dados (`Display Folders`)
 Estruturação de todas as 10 medidas em pastas temáticas numeradas (`01. Vendas e Receita`, `02. Volume e Clientes` e `03. Inteligência Temporal`), ocultação da coluna técnica vazia da tabela de medidas e padronização das máscaras de formatação (moeda `€`, inteiros, decimais e percentagens).
 
-![Painel de Dados Organizado](docs/imagens/06_display_folders.png)
-
 ---
 
 ### 7. Controlo de Versões no Visual Studio (`Commit & Push`)
 Integração das alterações do projeto no fluxo Git através do **Visual Studio**, registando o histórico com mensagens descritivas (*Commit*) e sincronizando com o repositório remoto (`origin/master`).
-
-![Git Commit e Push Visual Studio](docs/imagens/07_git_commit_push.png)
 
 ---
 
 ### 8. Decomposição do Modelo em Ficheiros JSON / BIM
 Exportação dos metadados do modelo tabular (*Save to Folder*) para a pasta local `BI-Estágio\Tabular`, decompondo o modelo em ficheiros JSON legíveis (`cultures`, `expressions`, `relationships`, `tables`, `database.json` e `Tabular_Carros.bim`) para comparação linha a linha no Git.
 
-![Ficheiros JSON Tabular](docs/imagens/08_ficheiros_json_tabular.png)
-
 ---
 
 ### 9. Sincronização Completa no Azure DevOps
 Consolidação de todas as camadas do projeto (ETL SSIS, SQL, Modelo Tabular e Dashboard Power BI) num repositório centralizado no **Azure DevOps**, garantindo rastreabilidade e manutenção colaborativa.
-
-![Repositório Azure DevOps](docs/imagens/09_azure_devops_repo.png)
 
 ---
 
