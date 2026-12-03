@@ -1,4 +1,4 @@
-# 🚗 Projeto BI: Dashboard de Vendas Auto | Portugal
+# Projeto BI: Dashboard de Vendas Auto | Portugal
 
 ![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen)
 ![Power BI](https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi&logoColor=black)
