@@ -1,0 +1,13 @@
+{
+  "name": "Regiao",
+  "dataType": "string",
+  "sourceColumn": "Regiao",
+  "lineageTag": "e3848e5d-fb7d-47c3-bf31-e63c5c085743",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "NumVenda",
+  "dataType": "string",
+  "sourceColumn": "NumVenda",
+  "lineageTag": "1be5a37d-932f-4284-8ee3-fc3b4a5c3b74",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

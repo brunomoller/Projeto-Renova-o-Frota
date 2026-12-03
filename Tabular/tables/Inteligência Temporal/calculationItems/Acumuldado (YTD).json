@@ -1,0 +1,4 @@
+{
+  "name": "Acumuldado (YTD)",
+  "expression": "CALCULATE(SELECTEDMEASURE(), DATESYTD(Vendas_Validas[DataVenda]))"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Modelo",
+  "dataType": "string",
+  "sourceColumn": "Modelo",
+  "lineageTag": "ab9d8e39-26e8-47f4-b5b5-3e472a0207dd",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

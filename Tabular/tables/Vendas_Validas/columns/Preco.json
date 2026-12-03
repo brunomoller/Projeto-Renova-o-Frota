@@ -1,0 +1,19 @@
+{
+  "name": "Preco",
+  "dataType": "decimal",
+  "isHidden": true,
+  "sourceColumn": "Preco",
+  "formatString": "#,0.###############\\ \"€\";-#,0.###############\\ \"€\";#,0.###############\\ \"€\"",
+  "lineageTag": "63d4be36-90fe-4522-b3ef-3799751b2809",
+  "summarizeBy": "sum",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    },
+    {
+      "name": "PBI_FormatHint",
+      "value": "{\"currencyCulture\":\"pt-PT\"}"
+    }
+  ]
+}

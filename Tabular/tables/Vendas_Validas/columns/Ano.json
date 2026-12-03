@@ -1,0 +1,14 @@
+{
+  "name": "Ano",
+  "dataType": "int64",
+  "sourceColumn": "Ano",
+  "formatString": "0",
+  "lineageTag": "aaa0c291-f60c-4c3c-a849-afd124317e61",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

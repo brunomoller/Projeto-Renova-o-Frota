@@ -1,0 +1,13 @@
+{
+  "name": "Combustivel",
+  "dataType": "string",
+  "sourceColumn": "Combustivel",
+  "lineageTag": "e379dcb7-886d-4d69-8f5c-a7482fdcfa34",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

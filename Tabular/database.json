@@ -1,0 +1,89 @@
+{
+  "name": "Dashboard_Vendas_Validas",
+  "compatibilityLevel": 1606,
+  "model": {
+    "culture": "pt-PT",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "sourceQueryCulture": "pt-PT",
+    "valueFilterBehavior": "independent",
+    "queryGroups": [
+      {
+        "folder": "Transformar Ficheiro de Dim_Carros",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "folder": "Transformar Ficheiro de Dim_Carros\\Consultas do Programa Auxiliar",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "folder": "Transformar Ficheiro de Dim_Clientes",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "folder": "Transformar Ficheiro de Dim_Clientes\\Consultas do Programa Auxiliar",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "folder": "Transformar Ficheiro de Fact_Vendas",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "folder": "Transformar Ficheiro de Fact_Vendas\\Consultas do Programa Auxiliar",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "0"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Dados Dashboard\",\"Ficheiro de Exemplo\",\"Parâmetro1\",\"Transformar Ficheiro de Exemplo\",\"Transformar Ficheiro\",\"Ficheiro de Exemplo (2)\",\"Parâmetro2\",\"Transformar Ficheiro de Exemplo (2)\",\"Transformar Ficheiro (2)\",\"Ficheiro de Exemplo (3)\",\"Parâmetro3\",\"Transformar Ficheiro de Exemplo (3)\",\"Transformar Ficheiro (3)\",\"Vendas_Validas\",\"Medidas DAX\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DaxQueryView_Desktop\"]"
+      },
+      {
+        "name": "TabularEditor_SerializeOptions",
+        "value": "{\"IgnoreInferredObjects\":true,\"IgnoreInferredProperties\":true,\"IgnoreTimestamps\":true,\"SplitMultilineStrings\":true,\"PrefixFilenames\":false,\"LocalTranslations\":false,\"LocalPerspectives\":false,\"SortArrays\":false,\"LocalRelationships\":false,\"Levels\":[\"Data Sources\",\"Perspectives\",\"Relationships\",\"Roles\",\"Shared Expressions\",\"Tables\",\"Tables/Calculation Items\",\"Tables/Columns\",\"Tables/Hierarchies\",\"Tables/Measures\",\"Tables/Partitions\",\"Translations\",\"Functions\"]}"
+      }
+    ]
+  }
+}

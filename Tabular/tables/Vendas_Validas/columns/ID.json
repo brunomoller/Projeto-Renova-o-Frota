@@ -1,0 +1,15 @@
+{
+  "name": "ID",
+  "dataType": "int64",
+  "isHidden": true,
+  "sourceColumn": "ID",
+  "formatString": "0",
+  "lineageTag": "953f4e42-db34-4a9a-9efc-d291cae17c89",
+  "summarizeBy": "count",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Marca",
+  "dataType": "string",
+  "sourceColumn": "Marca",
+  "lineageTag": "89779f6b-09a3-45de-94f7-369fe333f3c5",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

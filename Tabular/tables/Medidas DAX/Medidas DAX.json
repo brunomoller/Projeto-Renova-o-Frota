@@ -1,0 +1,15 @@
+{
+  "name": "Medidas DAX",
+  "lineageTag": "bfb16ca0-09de-4ff5-bfc8-c7df9c5ac6fa",
+  "changedProperties": [
+    {
+      "property": "Name"
+    }
+  ],
+  "annotations": [
+    {
+      "name": "PBI_ResultType",
+      "value": "Table"
+    }
+  ]
+}

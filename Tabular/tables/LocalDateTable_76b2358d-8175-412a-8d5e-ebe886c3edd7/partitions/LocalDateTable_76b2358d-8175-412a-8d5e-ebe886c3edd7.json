@@ -1,0 +1,8 @@
+{
+  "name": "LocalDateTable_76b2358d-8175-412a-8d5e-ebe886c3edd7",
+  "mode": "import",
+  "source": {
+    "type": "calculated",
+    "expression": "Calendar(Date(Year(MIN('Vendas_Validas'[DataVenda])), 1, 1), Date(Year(MAX('Vendas_Validas'[DataVenda])), 12, 31))"
+  }
+}

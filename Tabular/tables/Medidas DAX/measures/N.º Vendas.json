@@ -1,0 +1,10 @@
+{
+  "name": "N.º Vendas",
+  "expression": [
+    "",
+    "DISTINCTCOUNT(Vendas_Validas[ID])"
+  ],
+  "formatString": "#,##0",
+  "displayFolder": "02. Volume e Clientes",
+  "lineageTag": "43da7f72-5c56-4d7f-a700-ee18457cef53"
+}

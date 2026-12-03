@@ -1,0 +1,13 @@
+{
+  "name": "Vendas %",
+  "expression": "DIVIDE([Total de Vendas],CALCULATE([Total de Vendas],ALL()))",
+  "formatString": "0.00%",
+  "displayFolder": "01. Vendas e Receita",
+  "lineageTag": "cbcd8e71-9af6-4b0a-b997-93887468287c",
+  "annotations": [
+    {
+      "name": "PBI_FormatHint",
+      "value": "{\"isGeneralNumber\":true}"
+    }
+  ]
+}

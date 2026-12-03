@@ -1,0 +1,26 @@
+{
+  "name": "Transformar Ficheiro (2)",
+  "kind": "m",
+  "expression": [
+    "let",
+    "    Origem = (Parâmetro2 as binary) => let",
+    "    Origem = Csv.Document(Parâmetro2,[Delimiter=\";\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+    "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+    "in",
+    "    #\"Cabeçalhos Promovidos\"",
+    "in",
+    "    Origem"
+  ],
+  "queryGroup": "Transformar Ficheiro de Dim_Clientes\\Consultas do Programa Auxiliar",
+  "lineageTag": "bd8a7cfd-e20d-4110-8669-91ce60f1f89a",
+  "annotations": [
+    {
+      "name": "PBI_ResultType",
+      "value": "Function"
+    },
+    {
+      "name": "PBI_NavigationStepName",
+      "value": "Navegação"
+    }
+  ]
+}

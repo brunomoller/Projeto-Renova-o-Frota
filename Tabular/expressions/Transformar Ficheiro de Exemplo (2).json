@@ -1,0 +1,19 @@
+{
+  "name": "Transformar Ficheiro de Exemplo (2)",
+  "kind": "m",
+  "expression": [
+    "let",
+    "    Origem = Csv.Document(Parâmetro2,[Delimiter=\";\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+    "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+    "in",
+    "    #\"Cabeçalhos Promovidos\""
+  ],
+  "queryGroup": "Transformar Ficheiro de Dim_Clientes",
+  "lineageTag": "0a54bb72-18e1-4462-a7d9-fc59fb2a96cc",
+  "annotations": [
+    {
+      "name": "PBI_ResultType",
+      "value": "Table"
+    }
+  ]
+}

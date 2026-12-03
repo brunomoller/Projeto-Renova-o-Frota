@@ -1,0 +1,21 @@
+{
+  "name": "Dados Dashboard",
+  "kind": "m",
+  "expression": [
+    "let",
+    "    Origem = Folder.Files(\"C:\\Users\\bmoller\\Desktop\\BI-Estágio\\Dados Dashboard\")",
+    "in",
+    "    Origem"
+  ],
+  "lineageTag": "7139b094-a643-4c13-8271-37ab809ccf8a",
+  "annotations": [
+    {
+      "name": "PBI_NavigationStepName",
+      "value": "Navegação"
+    },
+    {
+      "name": "PBI_ResultType",
+      "value": "Table"
+    }
+  ]
+}

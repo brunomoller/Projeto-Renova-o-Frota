@@ -1,0 +1,29 @@
+{
+  "name": "DataVenda",
+  "dataType": "dateTime",
+  "sourceColumn": "DataVenda",
+  "formatString": "Long Date",
+  "lineageTag": "c5eda69b-a3cd-4c39-aa04-5398729cad76",
+  "summarizeBy": "none",
+  "variations": [
+    {
+      "name": "Variação",
+      "relationship": "1ed67413-153a-4037-bf8a-cd658e72f065",
+      "defaultHierarchy": {
+        "table": "LocalDateTable_76b2358d-8175-412a-8d5e-ebe886c3edd7",
+        "hierarchy": "Hierarquia de Datas"
+      },
+      "isDefault": true
+    }
+  ],
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    },
+    {
+      "name": "UnderlyingDateTimeDataType",
+      "value": "Date"
+    }
+  ]
+}

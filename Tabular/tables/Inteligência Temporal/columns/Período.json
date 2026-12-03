@@ -1,0 +1,6 @@
+{
+  "name": "Período",
+  "dataType": "string",
+  "sourceColumn": "Name",
+  "sortByColumn": "Ordinal"
+}

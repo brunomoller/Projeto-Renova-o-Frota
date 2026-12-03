@@ -1,0 +1,21 @@
+{
+  "type": "calculated",
+  "name": "Trimestre",
+  "dataType": "string",
+  "isHidden": true,
+  "expression": "\"Trim \" & [QuarterNo]",
+  "sortByColumn": "QuarterNo",
+  "lineageTag": "3b048ba4-fb83-4004-a16a-5ffd935dfb34",
+  "dataCategory": "Quarters",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "User"
+    },
+    {
+      "name": "TemplateId",
+      "value": "Quarter"
+    }
+  ]
+}

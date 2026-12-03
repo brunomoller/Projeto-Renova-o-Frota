@@ -1,0 +1,13 @@
+{
+  "name": "Parâmetro2",
+  "kind": "m",
+  "expression": "#\"Ficheiro de Exemplo (2)\" meta [IsParameterQuery=true, BinaryIdentifier=#\"Ficheiro de Exemplo (2)\", Type=\"Binary\", IsParameterQueryRequired=true]",
+  "queryGroup": "Transformar Ficheiro de Dim_Clientes\\Consultas do Programa Auxiliar",
+  "lineageTag": "109f6c3c-ef75-40f3-85da-94baf0489cc2",
+  "annotations": [
+    {
+      "name": "PBI_ResultType",
+      "value": "Binary"
+    }
+  ]
+}

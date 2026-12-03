@@ -1,0 +1,13 @@
+{
+  "name": "Média Vendas p/ Vendedor",
+  "expression": "DIVIDE([Total de Vendas], DISTINCTCOUNT(Vendas_Validas[Vendedor]))",
+  "formatString": "€ #,##0.00",
+  "displayFolder": "01. Vendas e Receita",
+  "lineageTag": "ecb7cca3-4eeb-4627-9f9e-fc2f9946c288",
+  "annotations": [
+    {
+      "name": "PBI_FormatHint",
+      "value": "{\"currencyCulture\":\"pt-PT\"}"
+    }
+  ]
+}

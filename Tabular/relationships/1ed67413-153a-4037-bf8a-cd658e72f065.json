@@ -1,0 +1,8 @@
+{
+  "name": "1ed67413-153a-4037-bf8a-cd658e72f065",
+  "fromTable": "Vendas_Validas",
+  "fromColumn": "DataVenda",
+  "toTable": "LocalDateTable_76b2358d-8175-412a-8d5e-ebe886c3edd7",
+  "toColumn": "Date",
+  "joinOnDateBehavior": "datePartOnly"
+}

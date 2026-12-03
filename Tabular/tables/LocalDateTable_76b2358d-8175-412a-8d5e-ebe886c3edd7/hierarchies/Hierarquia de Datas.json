@@ -1,0 +1,36 @@
+{
+  "name": "Hierarquia de Datas",
+  "lineageTag": "920bc58f-474d-4058-8534-c99d743b0c1c",
+  "levels": [
+    {
+      "name": "Ano",
+      "ordinal": 0,
+      "column": "Ano",
+      "lineageTag": "93a20ebb-be00-4966-8d6c-e2f8646b8662"
+    },
+    {
+      "name": "Trimestre",
+      "ordinal": 1,
+      "column": "Trimestre",
+      "lineageTag": "f952d93d-261d-4337-8924-c60ab3ea960b"
+    },
+    {
+      "name": "Mês",
+      "ordinal": 2,
+      "column": "Mês",
+      "lineageTag": "01aca05c-a71f-45cf-a30e-9f10bb6eeb0f"
+    },
+    {
+      "name": "Dia",
+      "ordinal": 3,
+      "column": "Dia",
+      "lineageTag": "ed1bcb31-c53c-4e9e-b55e-8be57ee52a49"
+    }
+  ],
+  "annotations": [
+    {
+      "name": "TemplateId",
+      "value": "DateHierarchy"
+    }
+  ]
+}

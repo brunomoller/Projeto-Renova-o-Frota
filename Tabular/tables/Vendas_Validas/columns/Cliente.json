@@ -1,0 +1,13 @@
+{
+  "name": "Cliente",
+  "dataType": "string",
+  "sourceColumn": "Cliente",
+  "lineageTag": "6785d511-37bc-4ef4-96db-0e918df1b861",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

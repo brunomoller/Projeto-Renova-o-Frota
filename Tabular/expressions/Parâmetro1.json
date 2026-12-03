@@ -1,0 +1,17 @@
+{
+  "name": "Parâmetro1",
+  "kind": "m",
+  "expression": "#\"Ficheiro de Exemplo\" meta [IsParameterQuery=true, BinaryIdentifier=#\"Ficheiro de Exemplo\", Type=\"Binary\", IsParameterQueryRequired=true]",
+  "queryGroup": "Transformar Ficheiro de Dim_Carros\\Consultas do Programa Auxiliar",
+  "lineageTag": "cf7ce59a-f6fa-4b64-9bd8-1862010d00c6",
+  "annotations": [
+    {
+      "name": "PBI_NavigationStepName",
+      "value": "Navegação"
+    },
+    {
+      "name": "PBI_ResultType",
+      "value": "Exception"
+    }
+  ]
+}

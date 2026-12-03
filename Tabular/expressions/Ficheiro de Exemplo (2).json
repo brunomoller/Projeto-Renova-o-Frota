@@ -1,0 +1,20 @@
+{
+  "name": "Ficheiro de Exemplo (2)",
+  "kind": "m",
+  "expression": [
+    "let",
+    "    Origem = #\"Dados Dashboard\",",
+    "    #\"Linhas Filtradas\" = Table.SelectRows(Origem, each [Name] = \"clientes.csv\"),",
+    "    Navegação1 = #\"Linhas Filtradas\"{0}[Content]",
+    "in",
+    "    Navegação1"
+  ],
+  "queryGroup": "Transformar Ficheiro de Dim_Clientes\\Consultas do Programa Auxiliar",
+  "lineageTag": "31dc0e8c-291c-406b-b8e3-2f66071e294b",
+  "annotations": [
+    {
+      "name": "PBI_ResultType",
+      "value": "Binary"
+    }
+  ]
+}

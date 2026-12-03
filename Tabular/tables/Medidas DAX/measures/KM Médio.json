@@ -1,0 +1,13 @@
+{
+  "name": "KM Médio",
+  "expression": "AVERAGE(Vendas_Validas[Quilometros])",
+  "formatString": "#,##0",
+  "displayFolder": "02. Volume e Clientes",
+  "lineageTag": "7b8ca93b-fa42-452d-a504-fd6fe2e3212b",
+  "annotations": [
+    {
+      "name": "PBI_FormatHint",
+      "value": "{\"isGeneralNumber\":true}"
+    }
+  ]
+}

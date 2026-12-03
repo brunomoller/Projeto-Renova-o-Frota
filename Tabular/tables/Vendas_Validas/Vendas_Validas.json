@@ -1,0 +1,14 @@
+{
+  "name": "Vendas_Validas",
+  "lineageTag": "5d74926b-3b5d-4ccb-a1e5-c850e8e9c2b3",
+  "annotations": [
+    {
+      "name": "PBI_NavigationStepName",
+      "value": "Navegação"
+    },
+    {
+      "name": "PBI_ResultType",
+      "value": "Table"
+    }
+  ]
+}

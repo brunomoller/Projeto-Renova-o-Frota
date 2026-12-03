@@ -1,0 +1,13 @@
+{
+  "name": "Vendas p/ Cliente",
+  "expression": "DIVIDE([N.º Vendas], [N.º Clientes])",
+  "formatString": "#,##0.00",
+  "displayFolder": "02. Volume e Clientes",
+  "lineageTag": "1bd8fc5d-ad07-4f57-a776-716c80093a8f",
+  "annotations": [
+    {
+      "name": "PBI_FormatHint",
+      "value": "{\"isGeneralNumber\":true}"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Vendas YoY %",
+  "expression": "DIVIDE([Total de Vendas] - [Vendas YoY], [Vendas YoY])",
+  "formatString": "0.00%",
+  "displayFolder": "03. Inteligência Temporal",
+  "lineageTag": "17964a50-42d6-4624-8bbd-780df30a8a37",
+  "annotations": [
+    {
+      "name": "PBI_FormatHint",
+      "value": "{\"isGeneralNumber\":true}"
+    }
+  ]
+}

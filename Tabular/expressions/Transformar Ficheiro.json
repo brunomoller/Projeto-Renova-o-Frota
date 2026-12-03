@@ -1,0 +1,26 @@
+{
+  "name": "Transformar Ficheiro",
+  "kind": "m",
+  "expression": [
+    "let",
+    "    Origem = (Parâmetro1 as binary) => let",
+    "    Origem = Csv.Document(Parâmetro1,[Delimiter=\";\", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+    "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+    "in",
+    "    #\"Cabeçalhos Promovidos\"",
+    "in",
+    "    Origem"
+  ],
+  "queryGroup": "Transformar Ficheiro de Dim_Carros\\Consultas do Programa Auxiliar",
+  "lineageTag": "7337c81e-3d78-4b7d-9979-56ad8c3e5e7c",
+  "annotations": [
+    {
+      "name": "PBI_ResultType",
+      "value": "Function"
+    },
+    {
+      "name": "PBI_NavigationStepName",
+      "value": "Navegação"
+    }
+  ]
+}

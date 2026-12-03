@@ -1,0 +1,19 @@
+{
+  "name": "Venda Média",
+  "expression": [
+    "",
+    "DIVIDE( ",
+    "[Total de Vendas], ",
+    "[N.º Vendas] ",
+    ")"
+  ],
+  "formatString": "€ #,##0.00",
+  "displayFolder": "01. Vendas e Receita",
+  "lineageTag": "79f73ad3-4962-4c83-b8c4-3cfc4d8caa57",
+  "annotations": [
+    {
+      "name": "PBI_FormatHint",
+      "value": "{\"currencyCulture\":\"pt-PT\"}"
+    }
+  ]
+}

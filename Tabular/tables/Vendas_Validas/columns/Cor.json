@@ -1,0 +1,13 @@
+{
+  "name": "Cor",
+  "dataType": "string",
+  "sourceColumn": "Cor",
+  "lineageTag": "59b5d70f-d3c1-43f7-88ef-ae2383857bbf",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

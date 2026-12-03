@@ -1,0 +1,13 @@
+{
+  "name": "Vendedor",
+  "dataType": "string",
+  "sourceColumn": "Vendedor",
+  "lineageTag": "b7c48300-70fb-415d-b083-363e840030ed",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

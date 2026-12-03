@@ -1,0 +1,13 @@
+{
+  "name": "Total de Vendas",
+  "expression": "SUM(Vendas_Validas[Preco])",
+  "formatString": "€ #,##0.00",
+  "displayFolder": "01. Vendas e Receita",
+  "lineageTag": "d804b247-ac78-4040-9c3c-082d814c7738",
+  "annotations": [
+    {
+      "name": "PBI_FormatHint",
+      "value": "{\"currencyCulture\":\"pt-PT\"}"
+    }
+  ]
+}

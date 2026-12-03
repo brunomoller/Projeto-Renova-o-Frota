@@ -1,0 +1,13 @@
+{
+  "name": "Vendas YoY",
+  "expression": "CALCULATE([Total de Vendas], SAMEPERIODLASTYEAR(Vendas_Validas[DataVenda]))",
+  "formatString": "€ #,##0.00",
+  "displayFolder": "03. Inteligência Temporal",
+  "lineageTag": "726e53f5-8f65-4d28-a07e-f870f3e740f0",
+  "annotations": [
+    {
+      "name": "PBI_FormatHint",
+      "value": "{\"currencyCulture\":\"pt-PT\"}"
+    }
+  ]
+}

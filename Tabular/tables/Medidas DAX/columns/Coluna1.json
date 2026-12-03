@@ -1,0 +1,14 @@
+{
+  "name": "Coluna1",
+  "dataType": "string",
+  "isHidden": true,
+  "sourceColumn": "Coluna1",
+  "lineageTag": "e088e534-862e-4c0d-bf67-c6d8746a3087",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

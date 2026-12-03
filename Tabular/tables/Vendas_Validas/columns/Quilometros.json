@@ -1,0 +1,14 @@
+{
+  "name": "Quilometros",
+  "dataType": "int64",
+  "sourceColumn": "Quilometros",
+  "formatString": "0",
+  "lineageTag": "5a0c663f-95ec-4c2f-9048-54a6bccfd53e",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

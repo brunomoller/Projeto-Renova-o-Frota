@@ -1,0 +1,20 @@
+{
+  "name": "Ficheiro de Exemplo",
+  "kind": "m",
+  "expression": [
+    "let",
+    "    Origem = #\"Dados Dashboard\",",
+    "    #\"Linhas Filtradas\" = Table.SelectRows(Origem, each [Name] = \"carros.csv\"),",
+    "    Navegação1 = #\"Linhas Filtradas\"{0}[Content]",
+    "in",
+    "    Navegação1"
+  ],
+  "queryGroup": "Transformar Ficheiro de Dim_Carros\\Consultas do Programa Auxiliar",
+  "lineageTag": "354ffe68-a256-485e-9459-81f25d1171ac",
+  "annotations": [
+    {
+      "name": "PBI_ResultType",
+      "value": "Binary"
+    }
+  ]
+}

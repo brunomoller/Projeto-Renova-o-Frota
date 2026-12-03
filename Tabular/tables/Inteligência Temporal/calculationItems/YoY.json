@@ -1,0 +1,4 @@
+{
+  "name": "YoY",
+  "expression": "CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(Vendas_Validas[DataVenda]))"
+}
