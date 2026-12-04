@@ -11,6 +11,14 @@
     "discourageImplicitMeasures": true,
     "sourceQueryCulture": "pt-PT",
     "valueFilterBehavior": "independent",
+    "dataSources": [
+      {
+        "name": "ETL_Carros",
+        "connectionString": "Data Source=.;Initial Catalog=ETL_Carros;Integrated Security=True",
+        "impersonationMode": "impersonateServiceAccount",
+        "provider": "System.Data.SqlClient"
+      }
+    ],
     "tables": [
       {
         "name": "DateTableTemplate_f164b123-3c82-4221-afd4-e987ea40ef94",
@@ -471,6 +479,14 @@
                 "in",
                 "    #\"Valor Substituído12\""
               ]
+            }
+          },
+          {
+            "name": "Partição_Vendas_Validas",
+            "source": {
+              "type": "query",
+              "query": "SELECT * FROM vw_Vendas_Validas",
+              "dataSource": "ETL_Carros"
             }
           }
         ],
@@ -937,6 +953,131 @@
             "source": {
               "type": "calculationGroup"
             }
+          }
+        ]
+      },
+      {
+        "name": "Vendas_Limpa",
+        "lineageTag": "2f2aaca1-b626-46bb-bf3d-71267ded3799",
+        "columns": [
+          {
+            "name": "ID",
+            "dataType": "int64",
+            "sourceColumn": "ID",
+            "sourceProviderType": "int",
+            "lineageTag": "12e1293a-a04d-4d6d-bbbc-60b46410f9ad"
+          },
+          {
+            "name": "NumVenda",
+            "dataType": "string",
+            "sourceColumn": "NumVenda",
+            "sourceProviderType": "varchar",
+            "lineageTag": "03b591dd-4b4f-42e0-a4f1-ed6917f58f62"
+          },
+          {
+            "name": "Marca",
+            "dataType": "string",
+            "sourceColumn": "Marca",
+            "sourceProviderType": "varchar",
+            "lineageTag": "d12017e2-7c3f-466b-8b1c-ccf4e5bb09f8"
+          },
+          {
+            "name": "Modelo",
+            "dataType": "string",
+            "sourceColumn": "Modelo",
+            "sourceProviderType": "varchar",
+            "lineageTag": "8f9f48bd-1b81-4d2d-ae1b-1e070d89cc1f"
+          },
+          {
+            "name": "Ano",
+            "dataType": "int64",
+            "sourceColumn": "Ano",
+            "sourceProviderType": "smallint",
+            "lineageTag": "ab6fc78b-e384-419c-bc35-e26bc74b9f4f"
+          },
+          {
+            "name": "Combustivel",
+            "dataType": "string",
+            "sourceColumn": "Combustivel",
+            "sourceProviderType": "varchar",
+            "lineageTag": "597117e2-a4b2-4612-842c-6e44eafbf419"
+          },
+          {
+            "name": "Cor",
+            "dataType": "string",
+            "sourceColumn": "Cor",
+            "sourceProviderType": "varchar",
+            "lineageTag": "f1d1cbe6-aea2-4bf4-a5d7-3790121e5a7b"
+          },
+          {
+            "name": "Quilometros",
+            "dataType": "int64",
+            "sourceColumn": "Quilometros",
+            "sourceProviderType": "int",
+            "lineageTag": "b9f6e502-c2f1-43fc-b8ee-5688c1a782ba"
+          },
+          {
+            "name": "Preco",
+            "dataType": "decimal",
+            "sourceColumn": "Preco",
+            "sourceProviderType": "decimal",
+            "lineageTag": "d9a5e992-6500-43d7-ab8a-a70d1e0731bb"
+          },
+          {
+            "name": "DataVenda",
+            "dataType": "dateTime",
+            "sourceColumn": "DataVenda",
+            "sourceProviderType": "date",
+            "lineageTag": "cc0e4969-ed84-49ea-ba30-49b77e6a72e3"
+          },
+          {
+            "name": "Cliente",
+            "dataType": "string",
+            "sourceColumn": "Cliente",
+            "sourceProviderType": "varchar",
+            "lineageTag": "e1c46c10-87d8-495d-a434-46af951006c6"
+          },
+          {
+            "name": "Cidade",
+            "dataType": "string",
+            "sourceColumn": "Cidade",
+            "sourceProviderType": "varchar",
+            "lineageTag": "567544a0-d77d-47e3-9488-ea3dfe29805d"
+          },
+          {
+            "name": "Vendedor",
+            "dataType": "string",
+            "sourceColumn": "Vendedor",
+            "sourceProviderType": "varchar",
+            "lineageTag": "d97d4620-2c7b-411a-bd6e-6b06ce6faf2e"
+          },
+          {
+            "name": "DataCarga",
+            "dataType": "dateTime",
+            "sourceColumn": "DataCarga",
+            "sourceProviderType": "datetime",
+            "lineageTag": "9275d0e9-9101-4a6e-8a7f-a099dcb206ed"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Vendas_Limpa",
+            "source": {
+              "type": "query",
+              "query": [
+                "SELECT",
+                "\t*",
+                "FROM",
+                "\t[dbo].[Vendas_Limpa]"
+              ],
+              "dataSource": "ETL_Carros"
+            },
+            "annotations": [
+              {
+                "name": "TabularEditor_TableSchema",
+                "value": "{\"Name\":\"Vendas_Limpa\",\"Schema\":\"dbo\",\"Database\":\"ETL_Carros\",\"IncludedColumns\":[\"ID\",\"NumVenda\",\"Marca\",\"Modelo\",\"Ano\",\"Combustivel\",\"Cor\",\"Quilometros\",\"Preco\",\"DataVenda\",\"Cliente\",\"Cidade\",\"Vendedor\",\"DataCarga\"],\"SelectAll\":true}"
+              }
+            ]
           }
         ]
       }
