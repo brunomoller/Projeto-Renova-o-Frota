@@ -1,0 +1,1299 @@
+{
+  "name": "Dashboard_Vendas_Validas",
+  "compatibilityLevel": 1606,
+  "model": {
+    "culture": "pt-PT",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "sourceQueryCulture": "pt-PT",
+    "valueFilterBehavior": "independent",
+    "tables": [
+      {
+        "name": "DateTableTemplate_f164b123-3c82-4221-afd4-e987ea40ef94",
+        "isHidden": true,
+        "isPrivate": true,
+        "lineageTag": "7833ad6e-257a-43a7-b3f4-60f6640ecad9",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Date",
+            "dataType": "dateTime",
+            "isNameInferred": true,
+            "isHidden": true,
+            "sourceColumn": "[Date]",
+            "formatString": "General Date",
+            "lineageTag": "59f29ed4-7872-4ecb-86a9-92446c25020e",
+            "dataCategory": "PaddedDateTableDates",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Ano",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "lineageTag": "f5634ca5-9ea1-42aa-8a72-134adbd2a230",
+            "dataCategory": "Years",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "MonthNo",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "lineageTag": "e25b0916-dc11-4204-b5d8-26dc46e81f26",
+            "dataCategory": "MonthOfYear",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Mês",
+            "dataType": "string",
+            "isHidden": true,
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "sortByColumn": "MonthNo",
+            "lineageTag": "1272b5fc-32d2-4f7f-9c37-cfc6e5b00cce",
+            "dataCategory": "Months",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "QuarterNo",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "lineageTag": "d312e140-e1b8-485e-8bb6-3a0aed0e7266",
+            "dataCategory": "QuarterOfYear",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Trimestre",
+            "dataType": "string",
+            "isHidden": true,
+            "expression": "\"Trim \" & [QuarterNo]",
+            "sortByColumn": "QuarterNo",
+            "lineageTag": "3b048ba4-fb83-4004-a16a-5ffd935dfb34",
+            "dataCategory": "Quarters",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Dia",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "lineageTag": "bc9b107d-15aa-42cd-add2-094cb925cf04",
+            "dataCategory": "DayOfMonth",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DateTableTemplate_f164b123-3c82-4221-afd4-e987ea40ef94",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "Calendar(Date(2015,1,1), Date(2015,1,1))"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Hierarquia de Datas",
+            "lineageTag": "d06f842e-967f-4abd-897e-0d3f8523232c",
+            "levels": [
+              {
+                "name": "Ano",
+                "ordinal": 0,
+                "column": "Ano",
+                "lineageTag": "241d134d-6d82-4698-bb03-961012b3dc9d"
+              },
+              {
+                "name": "Trimestre",
+                "ordinal": 1,
+                "column": "Trimestre",
+                "lineageTag": "8274f3e8-fa9e-4dc6-ba01-7028bbada38c"
+              },
+              {
+                "name": "Mês",
+                "ordinal": 2,
+                "column": "Mês",
+                "lineageTag": "0c2603b3-b424-46d0-8380-d7af506f33d1"
+              },
+              {
+                "name": "Dia",
+                "ordinal": 3,
+                "column": "Dia",
+                "lineageTag": "777ece94-8189-4387-a771-01cf197dd410"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "__PBI_TemplateDateTable",
+            "value": "true"
+          },
+          {
+            "name": "DefaultItem",
+            "value": "DateHierarchy"
+          }
+        ]
+      },
+      {
+        "name": "Vendas_Validas",
+        "lineageTag": "5d74926b-3b5d-4ccb-a1e5-c850e8e9c2b3",
+        "columns": [
+          {
+            "name": "ID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ID",
+            "formatString": "0",
+            "lineageTag": "953f4e42-db34-4a9a-9efc-d291cae17c89",
+            "summarizeBy": "count",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "NumVenda",
+            "dataType": "string",
+            "sourceColumn": "NumVenda",
+            "lineageTag": "1be5a37d-932f-4284-8ee3-fc3b4a5c3b74",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Marca",
+            "dataType": "string",
+            "sourceColumn": "Marca",
+            "lineageTag": "89779f6b-09a3-45de-94f7-369fe333f3c5",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Modelo",
+            "dataType": "string",
+            "sourceColumn": "Modelo",
+            "lineageTag": "ab9d8e39-26e8-47f4-b5b5-3e472a0207dd",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Ano",
+            "dataType": "int64",
+            "sourceColumn": "Ano",
+            "formatString": "0",
+            "lineageTag": "aaa0c291-f60c-4c3c-a849-afd124317e61",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Combustivel",
+            "dataType": "string",
+            "sourceColumn": "Combustivel",
+            "lineageTag": "e379dcb7-886d-4d69-8f5c-a7482fdcfa34",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Cor",
+            "dataType": "string",
+            "sourceColumn": "Cor",
+            "lineageTag": "59b5d70f-d3c1-43f7-88ef-ae2383857bbf",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Quilometros",
+            "dataType": "int64",
+            "sourceColumn": "Quilometros",
+            "formatString": "0",
+            "lineageTag": "5a0c663f-95ec-4c2f-9048-54a6bccfd53e",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Preco",
+            "dataType": "decimal",
+            "isHidden": true,
+            "sourceColumn": "Preco",
+            "formatString": "#,0.###############\\ \"€\";-#,0.###############\\ \"€\";#,0.###############\\ \"€\"",
+            "lineageTag": "63d4be36-90fe-4522-b3ef-3799751b2809",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          },
+          {
+            "name": "DataVenda",
+            "dataType": "dateTime",
+            "sourceColumn": "DataVenda",
+            "formatString": "Long Date",
+            "lineageTag": "c5eda69b-a3cd-4c39-aa04-5398729cad76",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variação",
+                "relationship": "1ed67413-153a-4037-bf8a-cd658e72f065",
+                "defaultHierarchy": {
+                  "table": "LocalDateTable_76b2358d-8175-412a-8d5e-ebe886c3edd7",
+                  "hierarchy": "Hierarquia de Datas"
+                },
+                "isDefault": true
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "Cliente",
+            "dataType": "string",
+            "sourceColumn": "Cliente",
+            "lineageTag": "6785d511-37bc-4ef4-96db-0e918df1b861",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Regiao",
+            "dataType": "string",
+            "sourceColumn": "Regiao",
+            "lineageTag": "e3848e5d-fb7d-47c3-bf31-e63c5c085743",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Vendedor",
+            "dataType": "string",
+            "sourceColumn": "Vendedor",
+            "lineageTag": "b7c48300-70fb-415d-b083-363e840030ed",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Vendas_Validas",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origem = Csv.Document(File.Contents(\"C:\\Users\\bmoller\\source\\repos\\BI-Estágio\\Projeto Carros (SSIS)\\Dados Transformados\\Vendas_Validas.csv\"),[Delimiter=\";\", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Tipo Alterado\" = Table.TransformColumnTypes(Origem,{{\"Column1\", Int64.Type}, {\"Column2\", type text}, {\"Column3\", type text}, {\"Column4\", type text}, {\"Column5\", Int64.Type}, {\"Column6\", type text}, {\"Column7\", type text}, {\"Column8\", Int64.Type}, {\"Column9\", type text}, {\"Column10\", type date}, {\"Column11\", type text}, {\"Column12\", type text}, {\"Column13\", type text}, {\"Column14\", type datetime}}),",
+                "    #\"Cada Palavra em Maiúsculas\" = Table.TransformColumns(#\"Tipo Alterado\",{{\"Column3\", Text.Proper, type text}}),",
+                "    #\"Texto Cortado\" = Table.TransformColumns(#\"Cada Palavra em Maiúsculas\",{{\"Column3\", Text.Trim, type text}}),",
+                "    #\"Texto Limpo\" = Table.TransformColumns(#\"Texto Cortado\",{{\"Column3\", Text.Clean, type text}}),",
+                "    #\"Cada Palavra em Maiúsculas1\" = Table.TransformColumns(#\"Texto Limpo\",{{\"Column2\", Text.Proper, type text}}),",
+                "    #\"Texto Cortado1\" = Table.TransformColumns(#\"Cada Palavra em Maiúsculas1\",{{\"Column2\", Text.Trim, type text}}),",
+                "    #\"Texto Limpo1\" = Table.TransformColumns(#\"Texto Cortado1\",{{\"Column2\", Text.Clean, type text}}),",
+                "    #\"Cada Palavra em Maiúsculas2\" = Table.TransformColumns(#\"Texto Limpo1\",{{\"Column4\", Text.Proper, type text}}),",
+                "    #\"Texto Cortado2\" = Table.TransformColumns(#\"Cada Palavra em Maiúsculas2\",{{\"Column4\", Text.Trim, type text}}),",
+                "    #\"Texto Limpo2\" = Table.TransformColumns(#\"Texto Cortado2\",{{\"Column4\", Text.Clean, type text}}),",
+                "    #\"Cada Palavra em Maiúsculas3\" = Table.TransformColumns(#\"Texto Limpo2\",{{\"Column6\", Text.Proper, type text}}),",
+                "    #\"Valor Substituído\" = Table.ReplaceValue(#\"Cada Palavra em Maiúsculas3\",\"Hibrido\",\"Híbrido\",Replacer.ReplaceText,{\"Column6\"}),",
+                "    #\"Valor Substituído1\" = Table.ReplaceValue(#\"Valor Substituído\",\"Elã©Trico\",\"Eletrico\",Replacer.ReplaceText,{\"Column6\"}),",
+                "    #\"Texto Cortado3\" = Table.TransformColumns(#\"Valor Substituído1\",{{\"Column6\", Text.Trim, type text}}),",
+                "    #\"Texto Limpo3\" = Table.TransformColumns(#\"Texto Cortado3\",{{\"Column6\", Text.Clean, type text}}),",
+                "    #\"Colunas com Nome Mudado\" = Table.RenameColumns(#\"Texto Limpo3\",{{\"Column1\", \"ID\"}, {\"Column2\", \"NumVenda\"}, {\"Column3\", \"Marca\"}, {\"Column4\", \"Modelo\"}, {\"Column5\", \"Ano\"}, {\"Column6\", \"Combustivel\"}, {\"Column7\", \"Cor\"}, {\"Column8\", \"Quilometros\"}, {\"Column9\", \"Preco\"}, {\"Column10\", \"DataVenda\"}, {\"Column11\", \"Cliente\"}, {\"Column12\", \"Cidade\"}, {\"Column13\", \"Vendedor\"}}),",
+                "    #\"Cada Palavra em Maiúsculas4\" = Table.TransformColumns(#\"Colunas com Nome Mudado\",{{\"Cliente\", Text.Proper, type text}}),",
+                "    #\"Texto Cortado4\" = Table.TransformColumns(#\"Cada Palavra em Maiúsculas4\",{{\"Cliente\", Text.Trim, type text}}),",
+                "    #\"Texto Limpo4\" = Table.TransformColumns(#\"Texto Cortado4\",{{\"Cliente\", Text.Clean, type text}}),",
+                "    #\"Colunas Removidas\" = Table.RemoveColumns(#\"Texto Limpo4\",{\"Column14\"}),",
+                "    #\"Texto em Maiúsculas\" = Table.TransformColumns(#\"Colunas Removidas\",{{\"NumVenda\", Text.Upper, type text}}),",
+                "    #\"Texto Cortado5\" = Table.TransformColumns(#\"Texto em Maiúsculas\",{{\"NumVenda\", Text.Trim, type text}}),",
+                "    #\"Texto Limpo5\" = Table.TransformColumns(#\"Texto Cortado5\",{{\"NumVenda\", Text.Clean, type text}}),",
+                "    #\"Duplicados Removidos\" = Table.Distinct(#\"Texto Limpo5\"),",
+                "    #\"Valor Substituído2\" = Table.ReplaceValue(#\"Duplicados Removidos\",\"\",null,Replacer.ReplaceValue,{\"Cliente\"}),",
+                "    #\"Valor Substituído3\" = Table.ReplaceValue(#\"Valor Substituído2\",\".\",\",\",Replacer.ReplaceText,{\"Preco\"}),",
+                "    #\"Tipo Alterado1\" = Table.TransformColumnTypes(#\"Valor Substituído3\",{{\"Preco\", Currency.Type}}),",
+                "    #\"Colunas com Nome Mudado1\" = Table.RenameColumns(#\"Tipo Alterado1\",{{\"Cidade\", \"Regiao\"}}),",
+                "    #\"Valor Substituído4\" = Table.ReplaceValue(#\"Colunas com Nome Mudado1\",\"Porto\",\"Norte\",Replacer.ReplaceText,{\"Regiao\"}),",
+                "    #\"Valor Substituído5\" = Table.ReplaceValue(#\"Valor Substituído4\",\"Braga\",\"Norte\",Replacer.ReplaceText,{\"Regiao\"}),",
+                "    #\"Valor Substituído6\" = Table.ReplaceValue(#\"Valor Substituído5\",\"Evora\",\"Alentejo\",Replacer.ReplaceText,{\"Regiao\"}),",
+                "    #\"Valor Substituído7\" = Table.ReplaceValue(#\"Valor Substituído6\",\"Faro\",\"Algarve\",Replacer.ReplaceText,{\"Regiao\"}),",
+                "    #\"Valor Substituído8\" = Table.ReplaceValue(#\"Valor Substituído7\",\"Setubal\",\"Lisboa\",Replacer.ReplaceText,{\"Regiao\"}),",
+                "    #\"Valor Substituído9\" = Table.ReplaceValue(#\"Valor Substituído8\",\"Leiria\",\"Centro\",Replacer.ReplaceText,{\"Regiao\"}),",
+                "    #\"Valor Substituído10\" = Table.ReplaceValue(#\"Valor Substituído9\",\"Coimbra\",\"Centro\",Replacer.ReplaceText,{\"Regiao\"}),",
+                "    #\"Valor Substituído11\" = Table.ReplaceValue(#\"Valor Substituído10\",\"Viseu\",\"Centro\",Replacer.ReplaceText,{\"Regiao\"}),",
+                "    #\"Valor Substituído12\" = Table.ReplaceValue(#\"Valor Substituído11\",\"Aveiro\",\"Centro\",Replacer.ReplaceText,{\"Regiao\"})",
+                "in",
+                "    #\"Valor Substituído12\""
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "LocalDateTable_76b2358d-8175-412a-8d5e-ebe886c3edd7",
+        "isHidden": true,
+        "showAsVariationsOnly": true,
+        "lineageTag": "ff30d279-c790-471f-819a-348d2613ffd4",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Date",
+            "dataType": "dateTime",
+            "isNameInferred": true,
+            "isHidden": true,
+            "sourceColumn": "[Date]",
+            "formatString": "General Date",
+            "lineageTag": "f23a8e4d-72d3-49a0-822b-63016cf9defe",
+            "dataCategory": "PaddedDateTableDates",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Ano",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "lineageTag": "6cc9b512-c6c1-4ae0-acd6-5d17cefb5f93",
+            "dataCategory": "Years",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "MonthNo",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "lineageTag": "b1059408-7c14-4ff1-857b-70d023b765be",
+            "dataCategory": "MonthOfYear",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Mês",
+            "dataType": "string",
+            "isHidden": true,
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "sortByColumn": "MonthNo",
+            "lineageTag": "16cc15a5-9984-4dd8-a429-9c89a4d9326f",
+            "dataCategory": "Months",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "QuarterNo",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "lineageTag": "1072d118-a706-408a-a489-7e04dae93cc4",
+            "dataCategory": "QuarterOfYear",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Trimestre",
+            "dataType": "string",
+            "isHidden": true,
+            "expression": "\"Trim \" & [QuarterNo]",
+            "sortByColumn": "QuarterNo",
+            "lineageTag": "26aa9157-fc3b-46d1-b80d-9c1c9e272cbc",
+            "dataCategory": "Quarters",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Dia",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "lineageTag": "5f0459e5-b2b7-40bf-98bd-359eea9cef36",
+            "dataCategory": "DayOfMonth",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "LocalDateTable_76b2358d-8175-412a-8d5e-ebe886c3edd7",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "Calendar(Date(Year(MIN('Vendas_Validas'[DataVenda])), 1, 1), Date(Year(MAX('Vendas_Validas'[DataVenda])), 12, 31))"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Hierarquia de Datas",
+            "lineageTag": "920bc58f-474d-4058-8534-c99d743b0c1c",
+            "levels": [
+              {
+                "name": "Ano",
+                "ordinal": 0,
+                "column": "Ano",
+                "lineageTag": "93a20ebb-be00-4966-8d6c-e2f8646b8662"
+              },
+              {
+                "name": "Trimestre",
+                "ordinal": 1,
+                "column": "Trimestre",
+                "lineageTag": "f952d93d-261d-4337-8924-c60ab3ea960b"
+              },
+              {
+                "name": "Mês",
+                "ordinal": 2,
+                "column": "Mês",
+                "lineageTag": "01aca05c-a71f-45cf-a30e-9f10bb6eeb0f"
+              },
+              {
+                "name": "Dia",
+                "ordinal": 3,
+                "column": "Dia",
+                "lineageTag": "ed1bcb31-c53c-4e9e-b55e-8be57ee52a49"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "name": "Medidas DAX",
+        "lineageTag": "bfb16ca0-09de-4ff5-bfc8-c7df9c5ac6fa",
+        "columns": [
+          {
+            "name": "Coluna1",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "Coluna1",
+            "lineageTag": "e088e534-862e-4c0d-bf67-c6d8746a3087",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Medidas DAX",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origem = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText(\"i44FAA==\", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Coluna1 = _t]),",
+                "    #\"Tipo Alterado\" = Table.TransformColumnTypes(Origem,{{\"Coluna1\", type text}})",
+                "in",
+                "    #\"Tipo Alterado\""
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total de Vendas",
+            "expression": "SUM(Vendas_Validas[Preco])",
+            "formatString": "€ #,##0.00",
+            "displayFolder": "01. Vendas e Receita",
+            "lineageTag": "d804b247-ac78-4040-9c3c-082d814c7738",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          },
+          {
+            "name": "N.º Vendas",
+            "expression": [
+              "",
+              "DISTINCTCOUNT(Vendas_Validas[ID])"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "02. Volume e Clientes",
+            "lineageTag": "43da7f72-5c56-4d7f-a700-ee18457cef53"
+          },
+          {
+            "name": "Venda Média",
+            "expression": [
+              "",
+              "DIVIDE( ",
+              "[Total de Vendas], ",
+              "[N.º Vendas] ",
+              ")"
+            ],
+            "formatString": "€ #,##0.00",
+            "displayFolder": "01. Vendas e Receita",
+            "lineageTag": "79f73ad3-4962-4c83-b8c4-3cfc4d8caa57",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          },
+          {
+            "name": "N.º Clientes",
+            "expression": [
+              "",
+              "DISTINCTCOUNT(Vendas_Validas[Cliente])"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "02. Volume e Clientes",
+            "lineageTag": "bc31b667-a271-4f82-a9f4-284dc6c51f50"
+          },
+          {
+            "name": "Vendas %",
+            "expression": "DIVIDE([Total de Vendas],CALCULATE([Total de Vendas],ALL()))",
+            "formatString": "0.00%",
+            "displayFolder": "01. Vendas e Receita",
+            "lineageTag": "cbcd8e71-9af6-4b0a-b997-93887468287c",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Vendas YoY",
+            "expression": "CALCULATE([Total de Vendas], SAMEPERIODLASTYEAR(Vendas_Validas[DataVenda]))",
+            "formatString": "€ #,##0.00",
+            "displayFolder": "03. Inteligência Temporal",
+            "lineageTag": "726e53f5-8f65-4d28-a07e-f870f3e740f0",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          },
+          {
+            "name": "Vendas YoY %",
+            "expression": "DIVIDE([Total de Vendas] - [Vendas YoY], [Vendas YoY])",
+            "formatString": "0.00%",
+            "displayFolder": "03. Inteligência Temporal",
+            "lineageTag": "17964a50-42d6-4624-8bbd-780df30a8a37",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "KM Médio",
+            "expression": "AVERAGE(Vendas_Validas[Quilometros])",
+            "formatString": "#,##0",
+            "displayFolder": "02. Volume e Clientes",
+            "lineageTag": "7b8ca93b-fa42-452d-a504-fd6fe2e3212b",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Média Vendas p/ Vendedor",
+            "expression": "DIVIDE([Total de Vendas], DISTINCTCOUNT(Vendas_Validas[Vendedor]))",
+            "formatString": "€ #,##0.00",
+            "displayFolder": "01. Vendas e Receita",
+            "lineageTag": "ecb7cca3-4eeb-4627-9f9e-fc2f9946c288",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          },
+          {
+            "name": "Vendas p/ Cliente",
+            "expression": "DIVIDE([N.º Vendas], [N.º Clientes])",
+            "formatString": "#,##0.00",
+            "displayFolder": "02. Volume e Clientes",
+            "lineageTag": "1bd8fc5d-ad07-4f57-a776-716c80093a8f",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Mediana Vendas",
+            "expression": [
+              "MEDIANX(",
+              "    VALUES(Vendas_Validas[NumVenda]),",
+              "    [Total de Vendas]",
+              ")"
+            ],
+            "formatString": "#,0.###############\\ \"€\";-#,0.###############\\ \"€\";#,0.###############\\ \"€\"",
+            "displayFolder": "01. Vendas e Receita",
+            "lineageTag": "b2353398-1fb8-4964-bfa0-dfed394d8563",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          },
+          {
+            "name": "Recencia",
+            "expression": "DATEDIFF(MAX(Vendas_Validas[DataVenda]), TODAY(), DAY)",
+            "formatString": "0",
+            "displayFolder": "03. Inteligência Temporal",
+            "lineageTag": "006ec1ae-5008-41f6-b3e0-21ad0f23d94a"
+          }
+        ],
+        "changedProperties": [
+          {
+            "property": "Name"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Inteligência Temporal",
+        "lineageTag": "7cf4b030-dc98-4a63-9f70-ffc829a5581e",
+        "calculationGroup": {
+          "calculationItems": [
+            {
+              "name": "Atual",
+              "expression": "SELECTEDMEASURE()"
+            },
+            {
+              "name": "Acumuldado (YTD)",
+              "expression": "CALCULATE(SELECTEDMEASURE(), DATESYTD(Vendas_Validas[DataVenda]))"
+            },
+            {
+              "name": "YoY",
+              "expression": "CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(Vendas_Validas[DataVenda]))"
+            }
+          ]
+        },
+        "columns": [
+          {
+            "name": "Período",
+            "dataType": "string",
+            "sourceColumn": "Name",
+            "sortByColumn": "Ordinal",
+            "lineageTag": "d946b9a1-710e-4146-9ddf-d5a2bc5be3d3"
+          },
+          {
+            "name": "Ordinal",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Ordinal",
+            "lineageTag": "2f034cb1-e39f-44dd-825d-ad5992af805c"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "mode": "import",
+            "source": {
+              "type": "calculationGroup"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "1ed67413-153a-4037-bf8a-cd658e72f065",
+        "fromTable": "Vendas_Validas",
+        "fromColumn": "DataVenda",
+        "toTable": "LocalDateTable_76b2358d-8175-412a-8d5e-ebe886c3edd7",
+        "toColumn": "Date",
+        "joinOnDateBehavior": "datePartOnly"
+      }
+    ],
+    "cultures": [
+      {
+        "name": "pt-PT"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "Parâmetro1",
+        "kind": "m",
+        "expression": "#\"Ficheiro de Exemplo\" meta [IsParameterQuery=true, BinaryIdentifier=#\"Ficheiro de Exemplo\", Type=\"Binary\", IsParameterQueryRequired=true]",
+        "queryGroup": "Transformar Ficheiro de Dim_Carros\\Consultas do Programa Auxiliar",
+        "lineageTag": "cf7ce59a-f6fa-4b64-9bd8-1862010d00c6",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Exception"
+          }
+        ]
+      },
+      {
+        "name": "Parâmetro2",
+        "kind": "m",
+        "expression": "#\"Ficheiro de Exemplo (2)\" meta [IsParameterQuery=true, BinaryIdentifier=#\"Ficheiro de Exemplo (2)\", Type=\"Binary\", IsParameterQueryRequired=true]",
+        "queryGroup": "Transformar Ficheiro de Dim_Clientes\\Consultas do Programa Auxiliar",
+        "lineageTag": "109f6c3c-ef75-40f3-85da-94baf0489cc2",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Binary"
+          }
+        ]
+      },
+      {
+        "name": "Parâmetro3",
+        "kind": "m",
+        "expression": "#\"Ficheiro de Exemplo (3)\" meta [IsParameterQuery=true, BinaryIdentifier=#\"Ficheiro de Exemplo (3)\", Type=\"Binary\", IsParameterQueryRequired=true]",
+        "queryGroup": "Transformar Ficheiro de Fact_Vendas\\Consultas do Programa Auxiliar",
+        "lineageTag": "d780d571-65ea-42f2-9d83-35ca0d3e430f",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Binary"
+          }
+        ]
+      },
+      {
+        "name": "Dados Dashboard",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = Folder.Files(\"C:\\Users\\bmoller\\Desktop\\BI-Estágio\\Dados Dashboard\")",
+          "in",
+          "    Origem"
+        ],
+        "lineageTag": "7139b094-a643-4c13-8271-37ab809ccf8a",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Ficheiro de Exemplo",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = #\"Dados Dashboard\",",
+          "    #\"Linhas Filtradas\" = Table.SelectRows(Origem, each [Name] = \"carros.csv\"),",
+          "    Navegação1 = #\"Linhas Filtradas\"{0}[Content]",
+          "in",
+          "    Navegação1"
+        ],
+        "queryGroup": "Transformar Ficheiro de Dim_Carros\\Consultas do Programa Auxiliar",
+        "lineageTag": "354ffe68-a256-485e-9459-81f25d1171ac",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Binary"
+          }
+        ]
+      },
+      {
+        "name": "Transformar Ficheiro de Exemplo",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = Csv.Document(Parâmetro1,[Delimiter=\";\", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+          "in",
+          "    #\"Cabeçalhos Promovidos\""
+        ],
+        "queryGroup": "Transformar Ficheiro de Dim_Carros",
+        "lineageTag": "e49cc84a-5513-4261-860f-9b93dbc74aaa",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Transformar Ficheiro",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = (Parâmetro1 as binary) => let",
+          "    Origem = Csv.Document(Parâmetro1,[Delimiter=\";\", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+          "in",
+          "    #\"Cabeçalhos Promovidos\"",
+          "in",
+          "    Origem"
+        ],
+        "queryGroup": "Transformar Ficheiro de Dim_Carros\\Consultas do Programa Auxiliar",
+        "lineageTag": "7337c81e-3d78-4b7d-9979-56ad8c3e5e7c",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Function"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "Ficheiro de Exemplo (2)",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = #\"Dados Dashboard\",",
+          "    #\"Linhas Filtradas\" = Table.SelectRows(Origem, each [Name] = \"clientes.csv\"),",
+          "    Navegação1 = #\"Linhas Filtradas\"{0}[Content]",
+          "in",
+          "    Navegação1"
+        ],
+        "queryGroup": "Transformar Ficheiro de Dim_Clientes\\Consultas do Programa Auxiliar",
+        "lineageTag": "31dc0e8c-291c-406b-b8e3-2f66071e294b",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Binary"
+          }
+        ]
+      },
+      {
+        "name": "Transformar Ficheiro de Exemplo (2)",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = Csv.Document(Parâmetro2,[Delimiter=\";\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+          "in",
+          "    #\"Cabeçalhos Promovidos\""
+        ],
+        "queryGroup": "Transformar Ficheiro de Dim_Clientes",
+        "lineageTag": "0a54bb72-18e1-4462-a7d9-fc59fb2a96cc",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Transformar Ficheiro (2)",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = (Parâmetro2 as binary) => let",
+          "    Origem = Csv.Document(Parâmetro2,[Delimiter=\";\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+          "in",
+          "    #\"Cabeçalhos Promovidos\"",
+          "in",
+          "    Origem"
+        ],
+        "queryGroup": "Transformar Ficheiro de Dim_Clientes\\Consultas do Programa Auxiliar",
+        "lineageTag": "bd8a7cfd-e20d-4110-8669-91ce60f1f89a",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Function"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "Ficheiro de Exemplo (3)",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = #\"Dados Dashboard\",",
+          "    #\"Linhas Filtradas\" = Table.SelectRows(Origem, each [Name] = \"vendas.csv\"),",
+          "    Navegação1 = #\"Linhas Filtradas\"{0}[Content]",
+          "in",
+          "    Navegação1"
+        ],
+        "queryGroup": "Transformar Ficheiro de Fact_Vendas\\Consultas do Programa Auxiliar",
+        "lineageTag": "54d40a78-5820-4887-ba68-b6e2f61745a5",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Binary"
+          }
+        ]
+      },
+      {
+        "name": "Transformar Ficheiro de Exemplo (3)",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = Csv.Document(Parâmetro3,[Delimiter=\";\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+          "in",
+          "    #\"Cabeçalhos Promovidos\""
+        ],
+        "queryGroup": "Transformar Ficheiro de Fact_Vendas",
+        "lineageTag": "ece7a06f-1053-49e9-84e0-ca6750274d8a",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Transformar Ficheiro (3)",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = (Parâmetro3 as binary) => let",
+          "    Origem = Csv.Document(Parâmetro3,[Delimiter=\";\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+          "in",
+          "    #\"Cabeçalhos Promovidos\"",
+          "in",
+          "    Origem"
+        ],
+        "queryGroup": "Transformar Ficheiro de Fact_Vendas\\Consultas do Programa Auxiliar",
+        "lineageTag": "1c9d1e30-b115-4aab-aef2-380eaaa31f64",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Function"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      }
+    ],
+    "queryGroups": [
+      {
+        "folder": "Transformar Ficheiro de Dim_Carros",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "folder": "Transformar Ficheiro de Dim_Carros\\Consultas do Programa Auxiliar",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "folder": "Transformar Ficheiro de Dim_Clientes",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "folder": "Transformar Ficheiro de Dim_Clientes\\Consultas do Programa Auxiliar",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "folder": "Transformar Ficheiro de Fact_Vendas",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "folder": "Transformar Ficheiro de Fact_Vendas\\Consultas do Programa Auxiliar",
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "0"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Dados Dashboard\",\"Ficheiro de Exemplo\",\"Parâmetro1\",\"Transformar Ficheiro de Exemplo\",\"Transformar Ficheiro\",\"Ficheiro de Exemplo (2)\",\"Parâmetro2\",\"Transformar Ficheiro de Exemplo (2)\",\"Transformar Ficheiro (2)\",\"Ficheiro de Exemplo (3)\",\"Parâmetro3\",\"Transformar Ficheiro de Exemplo (3)\",\"Transformar Ficheiro (3)\",\"Vendas_Validas\",\"Medidas DAX\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DaxQueryView_Desktop\"]"
+      },
+      {
+        "name": "__TEdtr",
+        "value": "1"
+      },
+      {
+        "name": "TabularEditor_SerializeOptions",
+        "value": "{\"IgnoreInferredObjects\":true,\"IgnoreInferredProperties\":true,\"IgnoreTimestamps\":true,\"SplitMultilineStrings\":true,\"PrefixFilenames\":false,\"LocalTranslations\":false,\"LocalPerspectives\":false,\"SortArrays\":false,\"LocalRelationships\":false,\"Levels\":[\"Data Sources\",\"Perspectives\",\"Relationships\",\"Roles\",\"Shared Expressions\",\"Tables\",\"Tables/Calculation Items\",\"Tables/Columns\",\"Tables/Hierarchies\",\"Tables/Measures\",\"Tables/Partitions\",\"Translations\",\"Functions\"]}"
+      }
+    ]
+  }
+}
