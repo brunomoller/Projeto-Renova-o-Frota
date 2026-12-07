@@ -13,9 +13,9 @@
     "valueFilterBehavior": "independent",
     "dataSources": [
       {
-        "name": "ETL_Carros",
-        "connectionString": "Data Source=.;Initial Catalog=ETL_Carros;Integrated Security=True",
-        "impersonationMode": "impersonateServiceAccount",
+        "name": "Vendas_Carros_SQL",
+        "connectionString": "Provider=MSOLEDBSQL;Data Source=JAPP00922;Initial Catalog=master;Integrated Security=SSPI",
+        "impersonationMode": "impersonateAccount",
         "provider": "System.Data.SqlClient"
       }
     ],
@@ -432,61 +432,11 @@
         ],
         "partitions": [
           {
-            "name": "Vendas_Validas",
-            "mode": "import",
-            "source": {
-              "type": "m",
-              "expression": [
-                "let",
-                "    Origem = Csv.Document(File.Contents(\"C:\\Users\\bmoller\\source\\repos\\BI-Estágio\\Projeto Carros (SSIS)\\Dados Transformados\\Vendas_Validas.csv\"),[Delimiter=\";\", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
-                "    #\"Tipo Alterado\" = Table.TransformColumnTypes(Origem,{{\"Column1\", Int64.Type}, {\"Column2\", type text}, {\"Column3\", type text}, {\"Column4\", type text}, {\"Column5\", Int64.Type}, {\"Column6\", type text}, {\"Column7\", type text}, {\"Column8\", Int64.Type}, {\"Column9\", type text}, {\"Column10\", type date}, {\"Column11\", type text}, {\"Column12\", type text}, {\"Column13\", type text}, {\"Column14\", type datetime}}),",
-                "    #\"Cada Palavra em Maiúsculas\" = Table.TransformColumns(#\"Tipo Alterado\",{{\"Column3\", Text.Proper, type text}}),",
-                "    #\"Texto Cortado\" = Table.TransformColumns(#\"Cada Palavra em Maiúsculas\",{{\"Column3\", Text.Trim, type text}}),",
-                "    #\"Texto Limpo\" = Table.TransformColumns(#\"Texto Cortado\",{{\"Column3\", Text.Clean, type text}}),",
-                "    #\"Cada Palavra em Maiúsculas1\" = Table.TransformColumns(#\"Texto Limpo\",{{\"Column2\", Text.Proper, type text}}),",
-                "    #\"Texto Cortado1\" = Table.TransformColumns(#\"Cada Palavra em Maiúsculas1\",{{\"Column2\", Text.Trim, type text}}),",
-                "    #\"Texto Limpo1\" = Table.TransformColumns(#\"Texto Cortado1\",{{\"Column2\", Text.Clean, type text}}),",
-                "    #\"Cada Palavra em Maiúsculas2\" = Table.TransformColumns(#\"Texto Limpo1\",{{\"Column4\", Text.Proper, type text}}),",
-                "    #\"Texto Cortado2\" = Table.TransformColumns(#\"Cada Palavra em Maiúsculas2\",{{\"Column4\", Text.Trim, type text}}),",
-                "    #\"Texto Limpo2\" = Table.TransformColumns(#\"Texto Cortado2\",{{\"Column4\", Text.Clean, type text}}),",
-                "    #\"Cada Palavra em Maiúsculas3\" = Table.TransformColumns(#\"Texto Limpo2\",{{\"Column6\", Text.Proper, type text}}),",
-                "    #\"Valor Substituído\" = Table.ReplaceValue(#\"Cada Palavra em Maiúsculas3\",\"Hibrido\",\"Híbrido\",Replacer.ReplaceText,{\"Column6\"}),",
-                "    #\"Valor Substituído1\" = Table.ReplaceValue(#\"Valor Substituído\",\"Elã©Trico\",\"Eletrico\",Replacer.ReplaceText,{\"Column6\"}),",
-                "    #\"Texto Cortado3\" = Table.TransformColumns(#\"Valor Substituído1\",{{\"Column6\", Text.Trim, type text}}),",
-                "    #\"Texto Limpo3\" = Table.TransformColumns(#\"Texto Cortado3\",{{\"Column6\", Text.Clean, type text}}),",
-                "    #\"Colunas com Nome Mudado\" = Table.RenameColumns(#\"Texto Limpo3\",{{\"Column1\", \"ID\"}, {\"Column2\", \"NumVenda\"}, {\"Column3\", \"Marca\"}, {\"Column4\", \"Modelo\"}, {\"Column5\", \"Ano\"}, {\"Column6\", \"Combustivel\"}, {\"Column7\", \"Cor\"}, {\"Column8\", \"Quilometros\"}, {\"Column9\", \"Preco\"}, {\"Column10\", \"DataVenda\"}, {\"Column11\", \"Cliente\"}, {\"Column12\", \"Cidade\"}, {\"Column13\", \"Vendedor\"}}),",
-                "    #\"Cada Palavra em Maiúsculas4\" = Table.TransformColumns(#\"Colunas com Nome Mudado\",{{\"Cliente\", Text.Proper, type text}}),",
-                "    #\"Texto Cortado4\" = Table.TransformColumns(#\"Cada Palavra em Maiúsculas4\",{{\"Cliente\", Text.Trim, type text}}),",
-                "    #\"Texto Limpo4\" = Table.TransformColumns(#\"Texto Cortado4\",{{\"Cliente\", Text.Clean, type text}}),",
-                "    #\"Colunas Removidas\" = Table.RemoveColumns(#\"Texto Limpo4\",{\"Column14\"}),",
-                "    #\"Texto em Maiúsculas\" = Table.TransformColumns(#\"Colunas Removidas\",{{\"NumVenda\", Text.Upper, type text}}),",
-                "    #\"Texto Cortado5\" = Table.TransformColumns(#\"Texto em Maiúsculas\",{{\"NumVenda\", Text.Trim, type text}}),",
-                "    #\"Texto Limpo5\" = Table.TransformColumns(#\"Texto Cortado5\",{{\"NumVenda\", Text.Clean, type text}}),",
-                "    #\"Duplicados Removidos\" = Table.Distinct(#\"Texto Limpo5\"),",
-                "    #\"Valor Substituído2\" = Table.ReplaceValue(#\"Duplicados Removidos\",\"\",null,Replacer.ReplaceValue,{\"Cliente\"}),",
-                "    #\"Valor Substituído3\" = Table.ReplaceValue(#\"Valor Substituído2\",\".\",\",\",Replacer.ReplaceText,{\"Preco\"}),",
-                "    #\"Tipo Alterado1\" = Table.TransformColumnTypes(#\"Valor Substituído3\",{{\"Preco\", Currency.Type}}),",
-                "    #\"Colunas com Nome Mudado1\" = Table.RenameColumns(#\"Tipo Alterado1\",{{\"Cidade\", \"Regiao\"}}),",
-                "    #\"Valor Substituído4\" = Table.ReplaceValue(#\"Colunas com Nome Mudado1\",\"Porto\",\"Norte\",Replacer.ReplaceText,{\"Regiao\"}),",
-                "    #\"Valor Substituído5\" = Table.ReplaceValue(#\"Valor Substituído4\",\"Braga\",\"Norte\",Replacer.ReplaceText,{\"Regiao\"}),",
-                "    #\"Valor Substituído6\" = Table.ReplaceValue(#\"Valor Substituído5\",\"Evora\",\"Alentejo\",Replacer.ReplaceText,{\"Regiao\"}),",
-                "    #\"Valor Substituído7\" = Table.ReplaceValue(#\"Valor Substituído6\",\"Faro\",\"Algarve\",Replacer.ReplaceText,{\"Regiao\"}),",
-                "    #\"Valor Substituído8\" = Table.ReplaceValue(#\"Valor Substituído7\",\"Setubal\",\"Lisboa\",Replacer.ReplaceText,{\"Regiao\"}),",
-                "    #\"Valor Substituído9\" = Table.ReplaceValue(#\"Valor Substituído8\",\"Leiria\",\"Centro\",Replacer.ReplaceText,{\"Regiao\"}),",
-                "    #\"Valor Substituído10\" = Table.ReplaceValue(#\"Valor Substituído9\",\"Coimbra\",\"Centro\",Replacer.ReplaceText,{\"Regiao\"}),",
-                "    #\"Valor Substituído11\" = Table.ReplaceValue(#\"Valor Substituído10\",\"Viseu\",\"Centro\",Replacer.ReplaceText,{\"Regiao\"}),",
-                "    #\"Valor Substituído12\" = Table.ReplaceValue(#\"Valor Substituído11\",\"Aveiro\",\"Centro\",Replacer.ReplaceText,{\"Regiao\"})",
-                "in",
-                "    #\"Valor Substituído12\""
-              ]
-            }
-          },
-          {
-            "name": "Partição_Vendas_Validas",
+            "name": "Vendas_Validas_SQL",
             "source": {
               "type": "query",
-              "query": "SELECT * FROM vw_Vendas_Validas",
-              "dataSource": "ETL_Carros"
+              "query": "SELECT * FROM dbo.vw_Vendas_Validas",
+              "dataSource": "Vendas_Carros_SQL"
             }
           }
         ],
@@ -728,17 +678,11 @@
         ],
         "partitions": [
           {
-            "name": "Medidas DAX",
-            "mode": "import",
+            "name": "Medidas DAX_SQL",
             "source": {
-              "type": "m",
-              "expression": [
-                "let",
-                "    Origem = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText(\"i44FAA==\", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Coluna1 = _t]),",
-                "    #\"Tipo Alterado\" = Table.TransformColumnTypes(Origem,{{\"Coluna1\", type text}})",
-                "in",
-                "    #\"Tipo Alterado\""
-              ]
+              "type": "query",
+              "query": "SELECT 1 AS Coluna",
+              "dataSource": "Vendas_Carros_SQL"
             }
           }
         ],
@@ -1070,7 +1014,7 @@
                 "FROM",
                 "\t[dbo].[Vendas_Limpa]"
               ],
-              "dataSource": "ETL_Carros"
+              "dataSource": "Vendas_Carros_SQL"
             },
             "annotations": [
               {
@@ -1095,267 +1039,6 @@
     "cultures": [
       {
         "name": "pt-PT"
-      }
-    ],
-    "expressions": [
-      {
-        "name": "Parâmetro1",
-        "kind": "m",
-        "expression": "#\"Ficheiro de Exemplo\" meta [IsParameterQuery=true, BinaryIdentifier=#\"Ficheiro de Exemplo\", Type=\"Binary\", IsParameterQueryRequired=true]",
-        "queryGroup": "Transformar Ficheiro de Dim_Carros\\Consultas do Programa Auxiliar",
-        "lineageTag": "cf7ce59a-f6fa-4b64-9bd8-1862010d00c6",
-        "annotations": [
-          {
-            "name": "PBI_NavigationStepName",
-            "value": "Navegação"
-          },
-          {
-            "name": "PBI_ResultType",
-            "value": "Exception"
-          }
-        ]
-      },
-      {
-        "name": "Parâmetro2",
-        "kind": "m",
-        "expression": "#\"Ficheiro de Exemplo (2)\" meta [IsParameterQuery=true, BinaryIdentifier=#\"Ficheiro de Exemplo (2)\", Type=\"Binary\", IsParameterQueryRequired=true]",
-        "queryGroup": "Transformar Ficheiro de Dim_Clientes\\Consultas do Programa Auxiliar",
-        "lineageTag": "109f6c3c-ef75-40f3-85da-94baf0489cc2",
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Binary"
-          }
-        ]
-      },
-      {
-        "name": "Parâmetro3",
-        "kind": "m",
-        "expression": "#\"Ficheiro de Exemplo (3)\" meta [IsParameterQuery=true, BinaryIdentifier=#\"Ficheiro de Exemplo (3)\", Type=\"Binary\", IsParameterQueryRequired=true]",
-        "queryGroup": "Transformar Ficheiro de Fact_Vendas\\Consultas do Programa Auxiliar",
-        "lineageTag": "d780d571-65ea-42f2-9d83-35ca0d3e430f",
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Binary"
-          }
-        ]
-      },
-      {
-        "name": "Dados Dashboard",
-        "kind": "m",
-        "expression": [
-          "let",
-          "    Origem = Folder.Files(\"C:\\Users\\bmoller\\Desktop\\BI-Estágio\\Dados Dashboard\")",
-          "in",
-          "    Origem"
-        ],
-        "lineageTag": "7139b094-a643-4c13-8271-37ab809ccf8a",
-        "annotations": [
-          {
-            "name": "PBI_NavigationStepName",
-            "value": "Navegação"
-          },
-          {
-            "name": "PBI_ResultType",
-            "value": "Table"
-          }
-        ]
-      },
-      {
-        "name": "Ficheiro de Exemplo",
-        "kind": "m",
-        "expression": [
-          "let",
-          "    Origem = #\"Dados Dashboard\",",
-          "    #\"Linhas Filtradas\" = Table.SelectRows(Origem, each [Name] = \"carros.csv\"),",
-          "    Navegação1 = #\"Linhas Filtradas\"{0}[Content]",
-          "in",
-          "    Navegação1"
-        ],
-        "queryGroup": "Transformar Ficheiro de Dim_Carros\\Consultas do Programa Auxiliar",
-        "lineageTag": "354ffe68-a256-485e-9459-81f25d1171ac",
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Binary"
-          }
-        ]
-      },
-      {
-        "name": "Transformar Ficheiro de Exemplo",
-        "kind": "m",
-        "expression": [
-          "let",
-          "    Origem = Csv.Document(Parâmetro1,[Delimiter=\";\", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
-          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
-          "in",
-          "    #\"Cabeçalhos Promovidos\""
-        ],
-        "queryGroup": "Transformar Ficheiro de Dim_Carros",
-        "lineageTag": "e49cc84a-5513-4261-860f-9b93dbc74aaa",
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Table"
-          }
-        ]
-      },
-      {
-        "name": "Transformar Ficheiro",
-        "kind": "m",
-        "expression": [
-          "let",
-          "    Origem = (Parâmetro1 as binary) => let",
-          "    Origem = Csv.Document(Parâmetro1,[Delimiter=\";\", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
-          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
-          "in",
-          "    #\"Cabeçalhos Promovidos\"",
-          "in",
-          "    Origem"
-        ],
-        "queryGroup": "Transformar Ficheiro de Dim_Carros\\Consultas do Programa Auxiliar",
-        "lineageTag": "7337c81e-3d78-4b7d-9979-56ad8c3e5e7c",
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Function"
-          },
-          {
-            "name": "PBI_NavigationStepName",
-            "value": "Navegação"
-          }
-        ]
-      },
-      {
-        "name": "Ficheiro de Exemplo (2)",
-        "kind": "m",
-        "expression": [
-          "let",
-          "    Origem = #\"Dados Dashboard\",",
-          "    #\"Linhas Filtradas\" = Table.SelectRows(Origem, each [Name] = \"clientes.csv\"),",
-          "    Navegação1 = #\"Linhas Filtradas\"{0}[Content]",
-          "in",
-          "    Navegação1"
-        ],
-        "queryGroup": "Transformar Ficheiro de Dim_Clientes\\Consultas do Programa Auxiliar",
-        "lineageTag": "31dc0e8c-291c-406b-b8e3-2f66071e294b",
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Binary"
-          }
-        ]
-      },
-      {
-        "name": "Transformar Ficheiro de Exemplo (2)",
-        "kind": "m",
-        "expression": [
-          "let",
-          "    Origem = Csv.Document(Parâmetro2,[Delimiter=\";\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
-          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
-          "in",
-          "    #\"Cabeçalhos Promovidos\""
-        ],
-        "queryGroup": "Transformar Ficheiro de Dim_Clientes",
-        "lineageTag": "0a54bb72-18e1-4462-a7d9-fc59fb2a96cc",
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Table"
-          }
-        ]
-      },
-      {
-        "name": "Transformar Ficheiro (2)",
-        "kind": "m",
-        "expression": [
-          "let",
-          "    Origem = (Parâmetro2 as binary) => let",
-          "    Origem = Csv.Document(Parâmetro2,[Delimiter=\";\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
-          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
-          "in",
-          "    #\"Cabeçalhos Promovidos\"",
-          "in",
-          "    Origem"
-        ],
-        "queryGroup": "Transformar Ficheiro de Dim_Clientes\\Consultas do Programa Auxiliar",
-        "lineageTag": "bd8a7cfd-e20d-4110-8669-91ce60f1f89a",
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Function"
-          },
-          {
-            "name": "PBI_NavigationStepName",
-            "value": "Navegação"
-          }
-        ]
-      },
-      {
-        "name": "Ficheiro de Exemplo (3)",
-        "kind": "m",
-        "expression": [
-          "let",
-          "    Origem = #\"Dados Dashboard\",",
-          "    #\"Linhas Filtradas\" = Table.SelectRows(Origem, each [Name] = \"vendas.csv\"),",
-          "    Navegação1 = #\"Linhas Filtradas\"{0}[Content]",
-          "in",
-          "    Navegação1"
-        ],
-        "queryGroup": "Transformar Ficheiro de Fact_Vendas\\Consultas do Programa Auxiliar",
-        "lineageTag": "54d40a78-5820-4887-ba68-b6e2f61745a5",
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Binary"
-          }
-        ]
-      },
-      {
-        "name": "Transformar Ficheiro de Exemplo (3)",
-        "kind": "m",
-        "expression": [
-          "let",
-          "    Origem = Csv.Document(Parâmetro3,[Delimiter=\";\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
-          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
-          "in",
-          "    #\"Cabeçalhos Promovidos\""
-        ],
-        "queryGroup": "Transformar Ficheiro de Fact_Vendas",
-        "lineageTag": "ece7a06f-1053-49e9-84e0-ca6750274d8a",
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Table"
-          }
-        ]
-      },
-      {
-        "name": "Transformar Ficheiro (3)",
-        "kind": "m",
-        "expression": [
-          "let",
-          "    Origem = (Parâmetro3 as binary) => let",
-          "    Origem = Csv.Document(Parâmetro3,[Delimiter=\";\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
-          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
-          "in",
-          "    #\"Cabeçalhos Promovidos\"",
-          "in",
-          "    Origem"
-        ],
-        "queryGroup": "Transformar Ficheiro de Fact_Vendas\\Consultas do Programa Auxiliar",
-        "lineageTag": "1c9d1e30-b115-4aab-aef2-380eaaa31f64",
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Function"
-          },
-          {
-            "name": "PBI_NavigationStepName",
-            "value": "Navegação"
-          }
-        ]
       }
     ],
     "queryGroups": [
