@@ -2,7 +2,7 @@
 
 Projeto de **Extração, Transformação e Carga (ETL)** desenvolvido em **SQL Server Integration Services (SSIS)** e **SQL Server (T-SQL)** para ingestão, limpeza, deduplicação e auditoria de dados de aluguer automóvel.
 
-## 📋 Visão Geral
+## Visão Geral
 
 O objetivo deste pipeline é automatizar o tratamento de ficheiros CSV de alugueres (`aluguer_original.csv`), assegurando que apenas registos íntegros, normalizados e livres de duplicados chegam à tabela analítica final, enquanto todos os registos inválidos são isolados com o diagnóstico detalhado do erro.
 
