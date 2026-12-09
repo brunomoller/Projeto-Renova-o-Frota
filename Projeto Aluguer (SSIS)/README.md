@@ -1,6 +1,12 @@
 # Pipeline ETL — Gestão e Qualidade de Dados de Aluguer de Viaturas
 
+Projeto ETL – Aluguer de Carros
+Ferramentas: SQL Server, Visual Studio (SSIS)
+Autor: Bruno Möller
+Data: 7 de dezembro de 2026
+
 Projeto de **Extração, Transformação e Carga (ETL)** desenvolvido em **SQL Server Integration Services (SSIS)** e **SQL Server (T-SQL)** para ingestão, limpeza, deduplicação e auditoria de dados de aluguer automóvel.
+
 
 ## Visão Geral
 
