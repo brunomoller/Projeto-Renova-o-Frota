@@ -3,7 +3,7 @@
     <BuildType Name="Development" />
     <Platform Name="Default" />
   </Configurations>
-  <Project Path="ETL_Vendas_Carros.dtproj" Type="c9674dcb-5085-4a16-b785-4c70dd1589bd">
+  <Project Path="../../Projeto Aluguer (SSIS)/Aluguer_Carros_vs/Aluguer_Carros.dtproj" Type="c9674dcb-5085-4a16-b785-4c70dd1589bd">
     <Platform Project="?" />
   </Project>
 </Solution>
