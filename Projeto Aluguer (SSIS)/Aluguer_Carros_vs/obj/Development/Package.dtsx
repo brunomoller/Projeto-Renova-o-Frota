@@ -11,8 +11,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="39"
-  DTS:VersionGUID="{0CCAB314-BBD6-4883-8D5D-E8B17EC5F4F9}">
+  DTS:VersionBuild="44"
+  DTS:VersionGUID="{6DC360A8-FFF6-4C01-97B4-0E6316557F37}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -1323,7 +1323,7 @@
                     <inputColumn
                       refId="Package\Tratar e Carregar\Data Conversion.Inputs[Data Conversion Input].Columns[Regiao_L]"
                       cachedDataType="wstr"
-                      cachedLength="20"
+                      cachedLength="25"
                       cachedName="Regiao_L"
                       lineageId="Package\Tratar e Carregar\Remover Duplicados.Outputs[Sort Output].Columns[Regiao_L]" />
                     <inputColumn
@@ -1469,7 +1469,7 @@
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      length="255"
+                      length="9"
                       lineageId="Package\Tratar e Carregar\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of NIF]"
                       name="Copy of NIF"
                       truncationRowDisposition="FailComponent">
@@ -1637,7 +1637,7 @@
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      length="255"
+                      length="10"
                       lineageId="Package\Tratar e Carregar\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Matricula]"
                       name="Copy of Matricula"
                       truncationRowDisposition="FailComponent">
@@ -1847,7 +1847,7 @@
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      length="255"
+                      length="9"
                       lineageId="Package\Tratar e Carregar\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of NIF_L]"
                       name="Copy of NIF_L"
                       truncationRowDisposition="FailComponent">
@@ -1889,7 +1889,7 @@
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      length="255"
+                      length="20"
                       lineageId="Package\Tratar e Carregar\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Telefone_L]"
                       name="Copy of Telefone_L"
                       truncationRowDisposition="FailComponent">
@@ -1910,7 +1910,7 @@
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      length="255"
+                      length="50"
                       lineageId="Package\Tratar e Carregar\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Regiao_L]"
                       name="Copy of Regiao_L"
                       truncationRowDisposition="FailComponent">
@@ -1994,7 +1994,7 @@
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      length="255"
+                      length="20"
                       lineageId="Package\Tratar e Carregar\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Combustivel_L]"
                       name="Copy of Combustivel_L"
                       truncationRowDisposition="FailComponent">
@@ -2015,7 +2015,7 @@
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      length="255"
+                      length="10"
                       lineageId="Package\Tratar e Carregar\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Matricula_L]"
                       name="Copy of Matricula_L"
                       truncationRowDisposition="FailComponent">
@@ -2339,12 +2339,6 @@
                       cachedName="Dias"
                       lineageId="Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Dias]" />
                     <inputColumn
-                      refId="Package\Tratar e Carregar\Limpeza.Inputs[Derived Column Input].Columns[Preco_Diario]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="Preco_Diario"
-                      lineageId="Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Preco_Diario]" />
-                    <inputColumn
                       refId="Package\Tratar e Carregar\Limpeza.Inputs[Derived Column Input].Columns[Seguro]"
                       cachedDataType="wstr"
                       cachedLength="255"
@@ -2368,6 +2362,13 @@
                       cachedLength="255"
                       cachedName="Valor_Total"
                       lineageId="Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Valor_Total]" />
+                    <inputColumn
+                      refId="Package\Tratar e Carregar\Limpeza.Inputs[Derived Column Input].Columns[Preco_Diario_Num]"
+                      cachedDataType="numeric"
+                      cachedName="Preco_Diario_Num"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      lineageId="Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Preco_Diario_Num]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
@@ -2477,7 +2478,7 @@
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      length="20"
+                      length="25"
                       lineageId="Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Regiao_L]"
                       name="Regiao_L"
                       truncationRowDisposition="FailComponent">
@@ -2486,13 +2487,13 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">[ISNULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]}) ? NULL(DT_WSTR,20) : ([UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "NORTE" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "REGIÃO NORTE") ? "Norte" : [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "CENTRO" ? "Centro" : ([UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "LISBOA" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "GRANDE LISBOA" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "LISBOA E VALE DO TEJO") ? "Lisboa" : [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "ALENTEJO" ? "Alentejo" : ([UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "ALGARVE" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "ALG.") ? "Algarve" : NULL(DT_WSTR,20)</property>
+                          name="Expression">[ISNULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]}) ? NULL(DT_WSTR,25) : ([UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "NORTE" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "REGIÃO NORTE") ? "Norte" : [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "CENTRO" ? "Centro" : ([UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "LISBOA" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "GRANDE LISBOA" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "LISBOA E VALE DO TEJO") ? "Lisboa" : [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "ALENTEJO" ? "Alentejo" : ([UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "ALGARVE" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "ALG.") ? "Algarve" : NULL(DT_WSTR,20)</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">ISNULL(Regiao) ? NULL(DT_WSTR,20) : (UPPER(TRIM(Regiao)) == "NORTE" || UPPER(TRIM(Regiao)) == "REGIÃO NORTE") ? "Norte" : UPPER(TRIM(Regiao)) == "CENTRO" ? "Centro" : (UPPER(TRIM(Regiao)) == "LISBOA" || UPPER(TRIM(Regiao)) == "GRANDE LISBOA" || UPPER(TRIM(Regiao)) == "LISBOA E VALE DO TEJO") ? "Lisboa" : UPPER(TRIM(Regiao)) == "ALENTEJO" ? "Alentejo" : (UPPER(TRIM(Regiao)) == "ALGARVE" || UPPER(TRIM(Regiao)) == "ALG.") ? "Algarve" : NULL(DT_WSTR,20)</property>
+                          name="FriendlyExpression">ISNULL(Regiao) ? NULL(DT_WSTR,25) : (UPPER(TRIM(Regiao)) == "NORTE" || UPPER(TRIM(Regiao)) == "REGIÃO NORTE") ? "Norte" : UPPER(TRIM(Regiao)) == "CENTRO" ? "Centro" : (UPPER(TRIM(Regiao)) == "LISBOA" || UPPER(TRIM(Regiao)) == "GRANDE LISBOA" || UPPER(TRIM(Regiao)) == "LISBOA E VALE DO TEJO") ? "Lisboa" : UPPER(TRIM(Regiao)) == "ALENTEJO" ? "Alentejo" : (UPPER(TRIM(Regiao)) == "ALGARVE" || UPPER(TRIM(Regiao)) == "ALG.") ? "Algarve" : NULL(DT_WSTR,20)</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
@@ -2691,13 +2692,13 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">[ISNULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Preco_Diario]}) || [LEN]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Preco_Diario]})) == 0 ? NULL(DT_NUMERIC,10,2) : (DT_NUMERIC,10,2)[REPLACE]([REPLACE]([REPLACE]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Preco_Diario]}),"€",""),".",",")," ","")</property>
+                          name="Expression">[ISNULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Preco_Diario_Num]}) ? NULL(DT_NUMERIC,10,2) : #{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Preco_Diario_Num]}</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">ISNULL(Preco_Diario) || LEN(TRIM(Preco_Diario)) == 0 ? NULL(DT_NUMERIC,10,2) : (DT_NUMERIC,10,2)REPLACE(REPLACE(REPLACE(TRIM(Preco_Diario),"€",""),".",",")," ","")</property>
+                          name="FriendlyExpression">ISNULL(Preco_Diario_Num) ? NULL(DT_NUMERIC,10,2) : Preco_Diario_Num</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
@@ -2889,7 +2890,7 @@
                     <inputColumn
                       refId="Package\Tratar e Carregar\Motivo.Inputs[Derived Column Input].Columns[Regiao_L]"
                       cachedDataType="wstr"
-                      cachedLength="20"
+                      cachedLength="25"
                       cachedName="Regiao_L"
                       lineageId="Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Regiao_L]" />
                     <inputColumn
@@ -3059,7 +3060,11 @@
                   name="SqlCommand"
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ID_Aluguer, Cliente, NIF, Email, Telefone, Regiao, Marca, Modelo,
        Categoria, Combustivel, Matricula, Data_Levantamento, Data_Devolucao,
-       Dias, Preco_Diario, Seguro, Forma_Pagamento, Estado, Valor_Total
+       Dias, Preco_Diario,
+       TRY_CONVERT(decimal(10,2),
+           REPLACE(REPLACE(REPLACE(LTRIM(RTRIM(Preco_Diario)), N'€', N''), N' ', N''), N',', N'.')
+       ) AS Preco_Diario_Num,
+       Seguro, Forma_Pagamento, Estado, Valor_Total
 FROM dbo.aluguer_original</property>
                 <property
                   dataType="System.String"
@@ -3286,6 +3291,17 @@ FROM dbo.aluguer_original</property>
                       lineageId="Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Valor_Total]"
                       name="Valor_Total"
                       truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Preco_Diario_Num]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Preco_Diario_Num]"
+                      lineageId="Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Preco_Diario_Num]"
+                      name="Preco_Diario_Num"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -3384,6 +3400,12 @@ FROM dbo.aluguer_original</property>
                       dataType="wstr"
                       length="255"
                       name="Valor_Total" />
+                    <externalMetadataColumn
+                      refId="Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Preco_Diario_Num]"
+                      dataType="numeric"
+                      name="Preco_Diario_Num"
+                      precision="10"
+                      scale="2" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -3481,6 +3503,13 @@ FROM dbo.aluguer_original</property>
                       length="255"
                       lineageId="Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Preco_Diario]"
                       name="Preco_Diario" />
+                    <outputColumn
+                      refId="Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Preco_Diario_Num]"
+                      dataType="numeric"
+                      lineageId="Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Preco_Diario_Num]"
+                      name="Preco_Diario_Num"
+                      precision="10"
+                      scale="2" />
                     <outputColumn
                       refId="Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Seguro]"
                       dataType="wstr"
@@ -4297,7 +4326,7 @@ FROM dbo.aluguer_original</property>
                     <inputColumn
                       refId="Package\Tratar e Carregar\Remover Duplicados.Inputs[Sort Input].Columns[Regiao_L]"
                       cachedDataType="wstr"
-                      cachedLength="20"
+                      cachedLength="25"
                       cachedName="Regiao_L"
                       lineageId="Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Regiao_L]">
                       <properties>
@@ -4901,7 +4930,7 @@ FROM dbo.aluguer_original</property>
                     <outputColumn
                       refId="Package\Tratar e Carregar\Remover Duplicados.Outputs[Sort Output].Columns[Regiao_L]"
                       dataType="wstr"
-                      length="20"
+                      length="25"
                       lineageId="Package\Tratar e Carregar\Remover Duplicados.Outputs[Sort Output].Columns[Regiao_L]"
                       name="Regiao_L">
                       <properties>
@@ -5239,7 +5268,7 @@ FROM dbo.aluguer_original</property>
                     <inputColumn
                       refId="Package\Tratar e Carregar\Valido.Inputs[OLE DB Destination Input].Columns[Regiao_L]"
                       cachedDataType="wstr"
-                      cachedLength="20"
+                      cachedLength="25"
                       cachedName="Regiao_L"
                       externalMetadataColumnId="Package\Tratar e Carregar\Valido.Inputs[OLE DB Destination Input].ExternalColumns[Regiao]"
                       lineageId="Package\Tratar e Carregar\Remover Duplicados.Outputs[Sort Output].Columns[Regiao_L]" />
@@ -5716,7 +5745,7 @@ FROM dbo.aluguer_original</property>
     design-time-name="Package\Carregar Staging">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="171.2,41.6"
           Id="Package\Carregar Staging\OLE DB Destination"
@@ -5744,7 +5773,9 @@ FROM dbo.aluguer_original</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
