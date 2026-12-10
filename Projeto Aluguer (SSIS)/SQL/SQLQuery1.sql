@@ -11,3 +11,16 @@ FROM aluguer_rejeitados;
 
 TRUNCATE TABLE dbo.aluguer_validos;
 TRUNCATE TABLE dbo.aluguer_rejeitados;
+
+SELECT ID_Aluguer, Regiao FROM dbo.aluguer_original WHERE LEN(LTRIM(RTRIM(Regiao))) > 20;
+
+select * from aluguer_rejeitados 
+
+select *
+from aluguer_validos
+where Matricula like '%BB%'
+
+UPDATE aluguer_original
+SET Matricula = 'AA-11-BB'
+WHERE Matricula = 'AA11BB';
+

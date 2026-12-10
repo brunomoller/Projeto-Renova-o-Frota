@@ -1,5 +1,5 @@
 {
-  "name": "Dashboard_Vendas_Validas",
+  "name": "Dashboard_Aluguer",
   "compatibilityLevel": 1606,
   "model": {
     "culture": "pt-PT",
@@ -7,16 +7,15 @@
       "legacyRedirects": true,
       "returnErrorValuesAsNull": true
     },
-    "defaultPowerBIDataSourceVersion": "powerBI_V3",
     "discourageImplicitMeasures": true,
     "sourceQueryCulture": "pt-PT",
     "valueFilterBehavior": "independent",
     "dataSources": [
       {
-        "name": "Vendas_Carros_SQL",
-        "connectionString": "Provider=MSOLEDBSQL;Data Source=JAPP00922;Initial Catalog=master;Integrated Security=SSPI",
-        "impersonationMode": "impersonateAccount",
-        "provider": "System.Data.SqlClient"
+        "name": "ETL_Vendas",
+        "connectionString": "Provider=SQLNCLI11;Data Source=localhost;Initial Catalog=ETL_Vendas;Integrated Security=SSPI;",
+        "impersonationMode": "impersonateServiceAccount",
+        "provider": "SQLNCLI11"
       }
     ],
     "tables": [
@@ -432,11 +431,11 @@
         ],
         "partitions": [
           {
-            "name": "Vendas_Validas_SQL",
+            "name": "Vendas_Validas",
             "source": {
               "type": "query",
-              "query": "SELECT * FROM dbo.vw_Vendas_Validas",
-              "dataSource": "Vendas_Carros_SQL"
+              "query": "SELECT * FROM dbo.[Vendas_Validas]",
+              "dataSource": "ETL_Vendas"
             }
           }
         ],
@@ -678,11 +677,11 @@
         ],
         "partitions": [
           {
-            "name": "Medidas DAX_SQL",
+            "name": "Medidas DAX",
             "source": {
               "type": "query",
-              "query": "SELECT 1 AS Coluna",
-              "dataSource": "Vendas_Carros_SQL"
+              "query": "SELECT 1 AS [Dummy]",
+              "dataSource": "ETL_Vendas"
             }
           }
         ],
@@ -899,131 +898,6 @@
             }
           }
         ]
-      },
-      {
-        "name": "Vendas_Limpa",
-        "lineageTag": "2f2aaca1-b626-46bb-bf3d-71267ded3799",
-        "columns": [
-          {
-            "name": "ID",
-            "dataType": "int64",
-            "sourceColumn": "ID",
-            "sourceProviderType": "int",
-            "lineageTag": "12e1293a-a04d-4d6d-bbbc-60b46410f9ad"
-          },
-          {
-            "name": "NumVenda",
-            "dataType": "string",
-            "sourceColumn": "NumVenda",
-            "sourceProviderType": "varchar",
-            "lineageTag": "03b591dd-4b4f-42e0-a4f1-ed6917f58f62"
-          },
-          {
-            "name": "Marca",
-            "dataType": "string",
-            "sourceColumn": "Marca",
-            "sourceProviderType": "varchar",
-            "lineageTag": "d12017e2-7c3f-466b-8b1c-ccf4e5bb09f8"
-          },
-          {
-            "name": "Modelo",
-            "dataType": "string",
-            "sourceColumn": "Modelo",
-            "sourceProviderType": "varchar",
-            "lineageTag": "8f9f48bd-1b81-4d2d-ae1b-1e070d89cc1f"
-          },
-          {
-            "name": "Ano",
-            "dataType": "int64",
-            "sourceColumn": "Ano",
-            "sourceProviderType": "smallint",
-            "lineageTag": "ab6fc78b-e384-419c-bc35-e26bc74b9f4f"
-          },
-          {
-            "name": "Combustivel",
-            "dataType": "string",
-            "sourceColumn": "Combustivel",
-            "sourceProviderType": "varchar",
-            "lineageTag": "597117e2-a4b2-4612-842c-6e44eafbf419"
-          },
-          {
-            "name": "Cor",
-            "dataType": "string",
-            "sourceColumn": "Cor",
-            "sourceProviderType": "varchar",
-            "lineageTag": "f1d1cbe6-aea2-4bf4-a5d7-3790121e5a7b"
-          },
-          {
-            "name": "Quilometros",
-            "dataType": "int64",
-            "sourceColumn": "Quilometros",
-            "sourceProviderType": "int",
-            "lineageTag": "b9f6e502-c2f1-43fc-b8ee-5688c1a782ba"
-          },
-          {
-            "name": "Preco",
-            "dataType": "decimal",
-            "sourceColumn": "Preco",
-            "sourceProviderType": "decimal",
-            "lineageTag": "d9a5e992-6500-43d7-ab8a-a70d1e0731bb"
-          },
-          {
-            "name": "DataVenda",
-            "dataType": "dateTime",
-            "sourceColumn": "DataVenda",
-            "sourceProviderType": "date",
-            "lineageTag": "cc0e4969-ed84-49ea-ba30-49b77e6a72e3"
-          },
-          {
-            "name": "Cliente",
-            "dataType": "string",
-            "sourceColumn": "Cliente",
-            "sourceProviderType": "varchar",
-            "lineageTag": "e1c46c10-87d8-495d-a434-46af951006c6"
-          },
-          {
-            "name": "Cidade",
-            "dataType": "string",
-            "sourceColumn": "Cidade",
-            "sourceProviderType": "varchar",
-            "lineageTag": "567544a0-d77d-47e3-9488-ea3dfe29805d"
-          },
-          {
-            "name": "Vendedor",
-            "dataType": "string",
-            "sourceColumn": "Vendedor",
-            "sourceProviderType": "varchar",
-            "lineageTag": "d97d4620-2c7b-411a-bd6e-6b06ce6faf2e"
-          },
-          {
-            "name": "DataCarga",
-            "dataType": "dateTime",
-            "sourceColumn": "DataCarga",
-            "sourceProviderType": "datetime",
-            "lineageTag": "9275d0e9-9101-4a6e-8a7f-a099dcb206ed"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "Vendas_Limpa",
-            "source": {
-              "type": "query",
-              "query": [
-                "SELECT",
-                "\t*",
-                "FROM",
-                "\t[dbo].[Vendas_Limpa]"
-              ],
-              "dataSource": "Vendas_Carros_SQL"
-            },
-            "annotations": [
-              {
-                "name": "TabularEditor_TableSchema",
-                "value": "{\"Name\":\"Vendas_Limpa\",\"Schema\":\"dbo\",\"Database\":\"ETL_Carros\",\"IncludedColumns\":[\"ID\",\"NumVenda\",\"Marca\",\"Modelo\",\"Ano\",\"Combustivel\",\"Cor\",\"Quilometros\",\"Preco\",\"DataVenda\",\"Cliente\",\"Cidade\",\"Vendedor\",\"DataCarga\"],\"SelectAll\":true}"
-              }
-            ]
-          }
-        ]
       }
     ],
     "relationships": [
@@ -1039,6 +913,267 @@
     "cultures": [
       {
         "name": "pt-PT"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "Parâmetro1",
+        "kind": "m",
+        "expression": "#\"Ficheiro de Exemplo\" meta [IsParameterQuery=true, BinaryIdentifier=#\"Ficheiro de Exemplo\", Type=\"Binary\", IsParameterQueryRequired=true]",
+        "queryGroup": "Transformar Ficheiro de Dim_Carros\\Consultas do Programa Auxiliar",
+        "lineageTag": "cf7ce59a-f6fa-4b64-9bd8-1862010d00c6",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Exception"
+          }
+        ]
+      },
+      {
+        "name": "Parâmetro2",
+        "kind": "m",
+        "expression": "#\"Ficheiro de Exemplo (2)\" meta [IsParameterQuery=true, BinaryIdentifier=#\"Ficheiro de Exemplo (2)\", Type=\"Binary\", IsParameterQueryRequired=true]",
+        "queryGroup": "Transformar Ficheiro de Dim_Clientes\\Consultas do Programa Auxiliar",
+        "lineageTag": "109f6c3c-ef75-40f3-85da-94baf0489cc2",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Binary"
+          }
+        ]
+      },
+      {
+        "name": "Parâmetro3",
+        "kind": "m",
+        "expression": "#\"Ficheiro de Exemplo (3)\" meta [IsParameterQuery=true, BinaryIdentifier=#\"Ficheiro de Exemplo (3)\", Type=\"Binary\", IsParameterQueryRequired=true]",
+        "queryGroup": "Transformar Ficheiro de Fact_Vendas\\Consultas do Programa Auxiliar",
+        "lineageTag": "d780d571-65ea-42f2-9d83-35ca0d3e430f",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Binary"
+          }
+        ]
+      },
+      {
+        "name": "Dados Dashboard",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = Folder.Files(\"C:\\Users\\bmoller\\Desktop\\BI-Estágio\\Dados Dashboard\")",
+          "in",
+          "    Origem"
+        ],
+        "lineageTag": "7139b094-a643-4c13-8271-37ab809ccf8a",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Ficheiro de Exemplo",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = #\"Dados Dashboard\",",
+          "    #\"Linhas Filtradas\" = Table.SelectRows(Origem, each [Name] = \"carros.csv\"),",
+          "    Navegação1 = #\"Linhas Filtradas\"{0}[Content]",
+          "in",
+          "    Navegação1"
+        ],
+        "queryGroup": "Transformar Ficheiro de Dim_Carros\\Consultas do Programa Auxiliar",
+        "lineageTag": "354ffe68-a256-485e-9459-81f25d1171ac",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Binary"
+          }
+        ]
+      },
+      {
+        "name": "Transformar Ficheiro de Exemplo",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = Csv.Document(Parâmetro1,[Delimiter=\";\", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+          "in",
+          "    #\"Cabeçalhos Promovidos\""
+        ],
+        "queryGroup": "Transformar Ficheiro de Dim_Carros",
+        "lineageTag": "e49cc84a-5513-4261-860f-9b93dbc74aaa",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Transformar Ficheiro",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = (Parâmetro1 as binary) => let",
+          "    Origem = Csv.Document(Parâmetro1,[Delimiter=\";\", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+          "in",
+          "    #\"Cabeçalhos Promovidos\"",
+          "in",
+          "    Origem"
+        ],
+        "queryGroup": "Transformar Ficheiro de Dim_Carros\\Consultas do Programa Auxiliar",
+        "lineageTag": "7337c81e-3d78-4b7d-9979-56ad8c3e5e7c",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Function"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "Ficheiro de Exemplo (2)",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = #\"Dados Dashboard\",",
+          "    #\"Linhas Filtradas\" = Table.SelectRows(Origem, each [Name] = \"clientes.csv\"),",
+          "    Navegação1 = #\"Linhas Filtradas\"{0}[Content]",
+          "in",
+          "    Navegação1"
+        ],
+        "queryGroup": "Transformar Ficheiro de Dim_Clientes\\Consultas do Programa Auxiliar",
+        "lineageTag": "31dc0e8c-291c-406b-b8e3-2f66071e294b",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Binary"
+          }
+        ]
+      },
+      {
+        "name": "Transformar Ficheiro de Exemplo (2)",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = Csv.Document(Parâmetro2,[Delimiter=\";\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+          "in",
+          "    #\"Cabeçalhos Promovidos\""
+        ],
+        "queryGroup": "Transformar Ficheiro de Dim_Clientes",
+        "lineageTag": "0a54bb72-18e1-4462-a7d9-fc59fb2a96cc",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Transformar Ficheiro (2)",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = (Parâmetro2 as binary) => let",
+          "    Origem = Csv.Document(Parâmetro2,[Delimiter=\";\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+          "in",
+          "    #\"Cabeçalhos Promovidos\"",
+          "in",
+          "    Origem"
+        ],
+        "queryGroup": "Transformar Ficheiro de Dim_Clientes\\Consultas do Programa Auxiliar",
+        "lineageTag": "bd8a7cfd-e20d-4110-8669-91ce60f1f89a",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Function"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
+      },
+      {
+        "name": "Ficheiro de Exemplo (3)",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = #\"Dados Dashboard\",",
+          "    #\"Linhas Filtradas\" = Table.SelectRows(Origem, each [Name] = \"vendas.csv\"),",
+          "    Navegação1 = #\"Linhas Filtradas\"{0}[Content]",
+          "in",
+          "    Navegação1"
+        ],
+        "queryGroup": "Transformar Ficheiro de Fact_Vendas\\Consultas do Programa Auxiliar",
+        "lineageTag": "54d40a78-5820-4887-ba68-b6e2f61745a5",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Binary"
+          }
+        ]
+      },
+      {
+        "name": "Transformar Ficheiro de Exemplo (3)",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = Csv.Document(Parâmetro3,[Delimiter=\";\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+          "in",
+          "    #\"Cabeçalhos Promovidos\""
+        ],
+        "queryGroup": "Transformar Ficheiro de Fact_Vendas",
+        "lineageTag": "ece7a06f-1053-49e9-84e0-ca6750274d8a",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Transformar Ficheiro (3)",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Origem = (Parâmetro3 as binary) => let",
+          "    Origem = Csv.Document(Parâmetro3,[Delimiter=\";\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Origem, [PromoteAllScalars=true])",
+          "in",
+          "    #\"Cabeçalhos Promovidos\"",
+          "in",
+          "    Origem"
+        ],
+        "queryGroup": "Transformar Ficheiro de Fact_Vendas\\Consultas do Programa Auxiliar",
+        "lineageTag": "1c9d1e30-b115-4aab-aef2-380eaaa31f64",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Function"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          }
+        ]
       }
     ],
     "queryGroups": [

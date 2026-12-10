@@ -1,0 +1,1307 @@
+{
+  "name": "Dashbard_Aluguer2",
+  "compatibilityLevel": 1606,
+  "model": {
+    "culture": "pt-PT",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "sourceQueryCulture": "pt-PT",
+    "valueFilterBehavior": "independent",
+    "dataSources": [
+      {
+        "name": "ETL_Aluguer",
+        "connectionString": "Provider=SQLNCLI11;Data Source=localhost;Initial Catalog=ETL_Aluguer;Integrated Security=SSPI;",
+        "impersonationMode": "impersonateServiceAccount",
+        "provider": "SQLNCLI11"
+      }
+    ],
+    "tables": [
+      {
+        "name": "aluguer_validos",
+        "lineageTag": "006be934-7919-43cf-8f0b-7577848afe4a",
+        "columns": [
+          {
+            "name": "ID_Aluguer",
+            "dataType": "string",
+            "sourceColumn": "ID_Aluguer",
+            "lineageTag": "98276947-98a6-4a5f-b453-a1114a4e2876",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Cliente",
+            "dataType": "string",
+            "sourceColumn": "Cliente",
+            "lineageTag": "438b3408-9b6c-4b7b-9efc-e22bc19d3970",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "NIF",
+            "dataType": "int64",
+            "sourceColumn": "NIF",
+            "formatString": "0",
+            "lineageTag": "5601306b-8b22-4217-93f8-d0447dab1d94",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Regiao",
+            "dataType": "string",
+            "sourceColumn": "Regiao",
+            "lineageTag": "028b587e-638a-4fad-a8f7-2f7f4b804f2f",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Marca",
+            "dataType": "string",
+            "sourceColumn": "Marca",
+            "lineageTag": "fd567952-1cce-48cc-b893-d651926aa050",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Modelo",
+            "dataType": "string",
+            "sourceColumn": "Modelo",
+            "lineageTag": "62aa450e-afc8-410e-b89d-727b809086a5",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Categoria",
+            "dataType": "string",
+            "sourceColumn": "Categoria",
+            "lineageTag": "c20a3918-b91d-4022-a293-3f28a27e3f7c",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Combustivel",
+            "dataType": "string",
+            "sourceColumn": "Combustivel",
+            "lineageTag": "7c5483a3-2438-455a-bfa7-cb50ef733c5a",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Matricula",
+            "dataType": "string",
+            "sourceColumn": "Matricula",
+            "lineageTag": "71171a48-6141-4c26-a8bf-0fbea2a585aa",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Data_Levantamento",
+            "dataType": "dateTime",
+            "sourceColumn": "Data_Levantamento",
+            "formatString": "Long Date",
+            "lineageTag": "4f124413-2ee4-47e9-a36e-e62595b47ca7",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variação",
+                "relationship": "6eb3cb56-b1c8-42d4-a700-4f86dc525069",
+                "defaultHierarchy": {
+                  "table": "LocalDateTable_ece50289-59c2-4a35-841e-5ed3f8e4fc2f",
+                  "hierarchy": "Hierarquia de Datas"
+                },
+                "isDefault": true
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "Data_Devolucao",
+            "dataType": "dateTime",
+            "sourceColumn": "Data_Devolucao",
+            "formatString": "Long Date",
+            "lineageTag": "67934230-952f-4669-94fe-7d6d3458243b",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variação",
+                "relationship": "8ff6516d-afa6-4b6e-a1bd-5e7fb675c387",
+                "defaultHierarchy": {
+                  "table": "LocalDateTable_ef9c7768-0ad7-4afc-94b7-5c307619c141",
+                  "hierarchy": "Hierarquia de Datas"
+                },
+                "isDefault": true
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "Dias",
+            "dataType": "int64",
+            "sourceColumn": "Dias",
+            "formatString": "0",
+            "lineageTag": "9e8ad22f-387a-4f9a-9723-092a53f908c3",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Preco_Dia",
+            "dataType": "decimal",
+            "sourceColumn": "Preco_Dia",
+            "formatString": "#,0.###############\\ \"€\";-#,0.###############\\ \"€\";#,0.###############\\ \"€\"",
+            "lineageTag": "b430ceb1-fb5a-47ae-bc27-1643444f490b",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          },
+          {
+            "name": "Seguro",
+            "dataType": "string",
+            "sourceColumn": "Seguro",
+            "lineageTag": "f777d341-c057-431d-8b56-3991b934e6bf",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Forma_Pagamento",
+            "dataType": "string",
+            "sourceColumn": "Forma_Pagamento",
+            "lineageTag": "c4a2315d-f295-4e48-916b-ed9ea1045a5c",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Estado",
+            "dataType": "string",
+            "sourceColumn": "Estado",
+            "lineageTag": "e9b67ed5-275a-464f-b506-9b7bc519ab9c",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Valor_Total",
+            "dataType": "decimal",
+            "sourceColumn": "Valor_Total",
+            "formatString": "#,0.###############\\ \"€\";-#,0.###############\\ \"€\";#,0.###############\\ \"€\"",
+            "lineageTag": "b8882460-7d7b-4462-8a41-f22aa27bc795",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "aluguer_validos",
+            "source": {
+              "type": "query",
+              "query": "SELECT * FROM dbo.[aluguer_validos]",
+              "dataSource": "ETL_Aluguer"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "DateTableTemplate_3b045974-7ebd-4ca6-96b3-bd2c7dc7ebbf",
+        "isHidden": true,
+        "isPrivate": true,
+        "lineageTag": "fb88324c-ab4a-4d4d-bcb7-9ed2e75617f8",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Date",
+            "dataType": "dateTime",
+            "isNameInferred": true,
+            "isHidden": true,
+            "sourceColumn": "[Date]",
+            "formatString": "General Date",
+            "lineageTag": "612ec4c1-efae-4c05-9eba-8d5f67dac83f",
+            "dataCategory": "PaddedDateTableDates",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Ano",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "lineageTag": "c3da3176-a587-4f6d-85ab-6c18dd6b2890",
+            "dataCategory": "Years",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "MonthNo",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "lineageTag": "48fde7dc-ca82-4a53-950d-9f88522ec066",
+            "dataCategory": "MonthOfYear",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Mês",
+            "dataType": "string",
+            "isHidden": true,
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "sortByColumn": "MonthNo",
+            "lineageTag": "d006c9d8-c7a8-4662-90d3-f1eb658a2e99",
+            "dataCategory": "Months",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "QuarterNo",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "lineageTag": "49419d52-f027-4f2f-9065-cab10cf8ab4d",
+            "dataCategory": "QuarterOfYear",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Trimestre",
+            "dataType": "string",
+            "isHidden": true,
+            "expression": "\"Trim \" & [QuarterNo]",
+            "sortByColumn": "QuarterNo",
+            "lineageTag": "faf52537-d098-433d-8126-d218d9a118bb",
+            "dataCategory": "Quarters",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Dia",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "lineageTag": "d38e4c99-2d5e-43d8-bd0b-2fc31ad0b59c",
+            "dataCategory": "DayOfMonth",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DateTableTemplate_3b045974-7ebd-4ca6-96b3-bd2c7dc7ebbf",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "Calendar(Date(2015,1,1), Date(2015,1,1))"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Hierarquia de Datas",
+            "lineageTag": "a2c12665-ebaf-47a0-bf05-25c3bb4ca048",
+            "levels": [
+              {
+                "name": "Ano",
+                "ordinal": 0,
+                "column": "Ano",
+                "lineageTag": "05793a6e-86da-4d99-94a2-6ac1d1abd9ec"
+              },
+              {
+                "name": "Trimestre",
+                "ordinal": 1,
+                "column": "Trimestre",
+                "lineageTag": "00324225-c155-41e7-bbba-8c389c7e92a9"
+              },
+              {
+                "name": "Mês",
+                "ordinal": 2,
+                "column": "Mês",
+                "lineageTag": "5732e29c-9c2c-4316-9c19-a29803537a99"
+              },
+              {
+                "name": "Dia",
+                "ordinal": 3,
+                "column": "Dia",
+                "lineageTag": "90accffe-140c-48fc-b80c-5d18c8268de6"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "__PBI_TemplateDateTable",
+            "value": "true"
+          },
+          {
+            "name": "DefaultItem",
+            "value": "DateHierarchy"
+          }
+        ]
+      },
+      {
+        "name": "LocalDateTable_ece50289-59c2-4a35-841e-5ed3f8e4fc2f",
+        "isHidden": true,
+        "showAsVariationsOnly": true,
+        "lineageTag": "0c06028b-f215-4c25-b5b9-f01c45c34285",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Date",
+            "dataType": "dateTime",
+            "isNameInferred": true,
+            "isHidden": true,
+            "sourceColumn": "[Date]",
+            "formatString": "General Date",
+            "lineageTag": "62b1db86-af29-43ed-8126-f21b3d629f59",
+            "dataCategory": "PaddedDateTableDates",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Ano",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "lineageTag": "d5ab17ab-c99e-4e56-9b2a-b72a5b8e74d6",
+            "dataCategory": "Years",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "MonthNo",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "lineageTag": "96df5c66-50bf-4ef1-bc07-3bbf7a3521e4",
+            "dataCategory": "MonthOfYear",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Mês",
+            "dataType": "string",
+            "isHidden": true,
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "sortByColumn": "MonthNo",
+            "lineageTag": "2e46e022-7095-4ba3-aa21-06dbe8179ab8",
+            "dataCategory": "Months",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "QuarterNo",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "lineageTag": "e40dde65-44f1-4818-bdb8-53df4ddf011e",
+            "dataCategory": "QuarterOfYear",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Trimestre",
+            "dataType": "string",
+            "isHidden": true,
+            "expression": "\"Trim \" & [QuarterNo]",
+            "sortByColumn": "QuarterNo",
+            "lineageTag": "7a6b952f-9867-4717-a66f-24509f6e8d47",
+            "dataCategory": "Quarters",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Dia",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "lineageTag": "47200328-0b3e-45c9-89bd-1d185e9b2629",
+            "dataCategory": "DayOfMonth",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "LocalDateTable_ece50289-59c2-4a35-841e-5ed3f8e4fc2f",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "Calendar(Date(Year(MIN('aluguer_validos'[Data_Levantamento])), 1, 1), Date(Year(MAX('aluguer_validos'[Data_Levantamento])), 12, 31))"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Hierarquia de Datas",
+            "lineageTag": "c8e3406b-f6d3-4ee1-98cc-ed1784ce4e80",
+            "levels": [
+              {
+                "name": "Ano",
+                "ordinal": 0,
+                "column": "Ano",
+                "lineageTag": "1441f124-c7a7-458b-888f-eb46bf9bdb4a"
+              },
+              {
+                "name": "Trimestre",
+                "ordinal": 1,
+                "column": "Trimestre",
+                "lineageTag": "fb6a2f1b-bba5-4425-b956-9e9f1fc9a3f0"
+              },
+              {
+                "name": "Mês",
+                "ordinal": 2,
+                "column": "Mês",
+                "lineageTag": "3aa4a562-6c1a-461d-8ca3-c4b086c89340"
+              },
+              {
+                "name": "Dia",
+                "ordinal": 3,
+                "column": "Dia",
+                "lineageTag": "b93c9980-636d-4806-87ce-f87fd4af6eda"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "name": "LocalDateTable_ef9c7768-0ad7-4afc-94b7-5c307619c141",
+        "isHidden": true,
+        "showAsVariationsOnly": true,
+        "lineageTag": "83d4ed2a-6b6b-4b7b-9050-eb26c4bdb418",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Date",
+            "dataType": "dateTime",
+            "isNameInferred": true,
+            "isHidden": true,
+            "sourceColumn": "[Date]",
+            "formatString": "General Date",
+            "lineageTag": "d1a0b7c5-d9ac-49c4-b35a-c7f2b7a3eae4",
+            "dataCategory": "PaddedDateTableDates",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Ano",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "lineageTag": "694e06d9-1d28-465c-aa6f-d990a71019d4",
+            "dataCategory": "Years",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "MonthNo",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "lineageTag": "98133fd6-75e8-4eaa-894a-3207715d1311",
+            "dataCategory": "MonthOfYear",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Mês",
+            "dataType": "string",
+            "isHidden": true,
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "sortByColumn": "MonthNo",
+            "lineageTag": "43f3a69a-7055-477a-84c5-5ac31b864090",
+            "dataCategory": "Months",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "QuarterNo",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "lineageTag": "f9ff39e0-3c67-437d-9a36-d5e86a865c1c",
+            "dataCategory": "QuarterOfYear",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Trimestre",
+            "dataType": "string",
+            "isHidden": true,
+            "expression": "\"Trim \" & [QuarterNo]",
+            "sortByColumn": "QuarterNo",
+            "lineageTag": "57166ce8-cbae-47bf-862d-9e93615ea921",
+            "dataCategory": "Quarters",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ]
+          },
+          {
+            "type": "calculated",
+            "name": "Dia",
+            "dataType": "int64",
+            "isHidden": true,
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "lineageTag": "2a55858b-c9b3-4384-9feb-fb643cfc8485",
+            "dataCategory": "DayOfMonth",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "LocalDateTable_ef9c7768-0ad7-4afc-94b7-5c307619c141",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "Calendar(Date(Year(MIN('aluguer_validos'[Data_Devolucao])), 1, 1), Date(Year(MAX('aluguer_validos'[Data_Devolucao])), 12, 31))"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Hierarquia de Datas",
+            "lineageTag": "0034c102-a50e-4b5d-a24e-4c55dece23f6",
+            "levels": [
+              {
+                "name": "Ano",
+                "ordinal": 0,
+                "column": "Ano",
+                "lineageTag": "3eedeea8-6e26-4302-b7d7-5d984b6e053c"
+              },
+              {
+                "name": "Trimestre",
+                "ordinal": 1,
+                "column": "Trimestre",
+                "lineageTag": "7694abda-e617-4129-9e49-58cd365e6444"
+              },
+              {
+                "name": "Mês",
+                "ordinal": 2,
+                "column": "Mês",
+                "lineageTag": "df172fa9-30ff-420d-b661-2ae973e79791"
+              },
+              {
+                "name": "Dia",
+                "ordinal": 3,
+                "column": "Dia",
+                "lineageTag": "f2da701b-ea4a-403c-9c24-f119305edbec"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "name": "Medidas DAX",
+        "lineageTag": "bf802622-b7fb-4064-a208-36cb725c6d01",
+        "partitions": [
+          {
+            "name": "Medidas DAX",
+            "source": {
+              "type": "query",
+              "query": "SELECT 1 AS [Dummy]",
+              "dataSource": "ETL_Aluguer"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Valor_Total_Aluguer",
+            "expression": "SUM(aluguer_validos[Valor_Total])",
+            "formatString": "#,0.###############\\ \"€\";-#,0.###############\\ \"€\";#,0.###############\\ \"€\"",
+            "lineageTag": "cb92205f-4f49-4288-bc3b-b3734efdc745",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          },
+          {
+            "name": "N.º Alugueres",
+            "expression": "DISTINCTCOUNT(aluguer_validos[ID_Aluguer])",
+            "formatString": "0",
+            "displayFolder": "1) Volume e receita",
+            "lineageTag": "3dd01375-863a-42f6-a6ef-1264d90d6dc0"
+          },
+          {
+            "name": "N.º Alugueres Efetivos",
+            "expression": [
+              "",
+              "CALCULATE([N.º Alugueres], aluguer_validos[Estado] <> \"Cancelado\")"
+            ],
+            "formatString": "0",
+            "displayFolder": "1) Volume e receita",
+            "lineageTag": "e21d88ff-81f3-4231-8cd6-0860490a97c5"
+          },
+          {
+            "name": "Receita Total",
+            "expression": [
+              "",
+              "CALCULATE(SUM(aluguer_validos[Valor_Total]), aluguer_validos[Estado] <> \"Cancelado\")"
+            ],
+            "formatString": "#,0.###############\\ \"€\";-#,0.###############\\ \"€\";#,0.###############\\ \"€\"",
+            "displayFolder": "1) Volume e receita",
+            "lineageTag": "4b7c92f9-0eb1-449c-af4c-bc6a78971a33",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          },
+          {
+            "name": "Dias Alugados",
+            "expression": [
+              "",
+              "CALCULATE(SUM(aluguer_validos[Dias]), aluguer_validos[Estado] <> \"Cancelado\")"
+            ],
+            "formatString": "0",
+            "displayFolder": "1) Volume e receita",
+            "lineageTag": "3dae57cb-cea5-4c1e-9958-984be76b938f"
+          },
+          {
+            "name": "Receita Média por Aluguer",
+            "expression": "DIVIDE([Receita Total], [N.º Alugueres Efetivos])",
+            "formatString": "#,0.###############\\ \"€\";-#,0.###############\\ \"€\";#,0.###############\\ \"€\"",
+            "displayFolder": "1) Volume e receita",
+            "lineageTag": "dd38eefa-1496-4439-93b5-3361764b0b7b",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          },
+          {
+            "name": "Duração Média (dias)",
+            "expression": "DIVIDE([Dias Alugados], [N.º Alugueres Efetivos])",
+            "displayFolder": "1) Volume e receita",
+            "lineageTag": "d57b411f-0c0c-48e0-a963-c4727d3b988d",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Receita por Dia Alugado",
+            "expression": "DIVIDE([Receita Total], [Dias Alugados])",
+            "formatString": "#,0.###############\\ \"€\";-#,0.###############\\ \"€\";#,0.###############\\ \"€\"",
+            "displayFolder": "1) Volume e receita",
+            "lineageTag": "25b53f49-2d5f-4f95-8760-3179601271df",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          },
+          {
+            "name": "N.º Cancelamentos",
+            "expression": [
+              "",
+              "CALCULATE([N.º Alugueres], aluguer_validos[Estado] = \"Cancelado\")"
+            ],
+            "formatString": "0",
+            "displayFolder": "2) Cancelamentos e estado",
+            "lineageTag": "65d7101d-9f7c-4a34-b644-ef9ea6134940"
+          },
+          {
+            "name": "Taxa de Cancelamento %",
+            "expression": "DIVIDE([N.º Cancelamentos], [N.º Alugueres])",
+            "displayFolder": "2) Cancelamentos e estado",
+            "lineageTag": "4c029b1b-96e8-4468-9dac-208452987681",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Alugueres em Curso",
+            "expression": [
+              "",
+              "CALCULATE([N.º Alugueres], aluguer_validos[Estado] = \"Em curso\")"
+            ],
+            "formatString": "0",
+            "displayFolder": "2) Cancelamentos e estado",
+            "lineageTag": "d350107b-c1f9-447c-b6e0-4551edcdad82"
+          },
+          {
+            "name": "Receita Base (sem seguro)",
+            "expression": [
+              "",
+              "SUMX(",
+              "    FILTER(aluguer_validos, aluguer_validos[Estado] <> \"Cancelado\"),",
+              "    aluguer_validos[Dias] * aluguer_validos[Preco_Dia]",
+              ")"
+            ],
+            "formatString": "#,0.###############\\ \"€\";-#,0.###############\\ \"€\";#,0.###############\\ \"€\"",
+            "displayFolder": "3) Seguros (upsell)",
+            "lineageTag": "5880432b-b261-4b5c-a076-ea84284cbe3d",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          },
+          {
+            "name": "Receita de Seguros",
+            "expression": [
+              "[Receita Total] - [Receita Base (sem seguro)]",
+              ""
+            ],
+            "formatString": "#,0.###############\\ \"€\";-#,0.###############\\ \"€\";#,0.###############\\ \"€\"",
+            "displayFolder": "3) Seguros (upsell)",
+            "lineageTag": "d9c80d37-b4a7-4cc5-b673-38ea620ee4ec",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          },
+          {
+            "name": "Peso dos Seguros %",
+            "expression": [
+              "DIVIDE([Receita de Seguros], [Receita Total])",
+              ""
+            ],
+            "displayFolder": "3) Seguros (upsell)",
+            "lineageTag": "a29df9a9-aadf-4582-b228-6b1b716bbbe7",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Adesão Seguro Completo/Premium %",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    CALCULATE([N.º Alugueres Efetivos], aluguer_validos[Seguro] IN {\"Completo\", \"Premium\"}),",
+              "    [N.º Alugueres Efetivos]",
+              ")"
+            ],
+            "displayFolder": "3) Seguros (upsell)",
+            "lineageTag": "35e75502-53fd-48f1-a55c-f5cbe1acb183",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "N.º Clientes",
+            "expression": [
+              "DISTINCTCOUNT(aluguer_validos[NIF])",
+              ""
+            ],
+            "formatString": "0",
+            "displayFolder": "4) Clientes",
+            "lineageTag": "680f72e0-2012-4c1c-9195-7a9749556941"
+          },
+          {
+            "name": "Clientes Recorrentes",
+            "expression": [
+              "",
+              "COUNTROWS(FILTER(VALUES(aluguer_validos[NIF]), [N.º Alugueres Efetivos] > 1))"
+            ],
+            "formatString": "0",
+            "displayFolder": "4) Clientes",
+            "lineageTag": "cda33e69-72d1-483a-9ced-de13b51b07ca"
+          },
+          {
+            "name": "Taxa de Recorrência %",
+            "expression": [
+              "DIVIDE([Clientes Recorrentes], [N.º Clientes])",
+              ""
+            ],
+            "displayFolder": "4) Clientes",
+            "lineageTag": "1bb1350a-4c4a-4e1c-af74-5e610fa75039",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Alugueres por Cliente",
+            "expression": "DIVIDE([N.º Alugueres Efetivos], [N.º Clientes])",
+            "displayFolder": "4) Clientes",
+            "lineageTag": "bfdd7fa3-45c0-4a20-b144-c55beb43c44f",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "N.º Veículos",
+            "expression": [
+              "DISTINCTCOUNT(aluguer_validos[Matricula])",
+              ""
+            ],
+            "formatString": "0",
+            "displayFolder": "5) Frota",
+            "lineageTag": "3445226f-31fd-4c2f-a922-114c25832c20"
+          },
+          {
+            "name": "Receita por Veículo",
+            "expression": [
+              "DIVIDE([Receita Total], [N.º Veículos])",
+              ""
+            ],
+            "formatString": "#,0.###############\\ \"€\";-#,0.###############\\ \"€\";#,0.###############\\ \"€\"",
+            "displayFolder": "5) Frota",
+            "lineageTag": "3406fd72-72c1-4c62-b905-2002c3f4f129",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"pt-PT\"}"
+              }
+            ]
+          },
+          {
+            "name": "Dim_Calendario",
+            "lineageTag": "50133ec8-7748-4717-b414-400f08971f07"
+          },
+          {
+            "name": "Ranking Região",
+            "expression": [
+              "",
+              "RANKX(ALLSELECTED(aluguer_validos[Regiao]), [Receita Total], , DESC, DENSE)"
+            ],
+            "formatString": "0",
+            "displayFolder": "6) Mix e comparação (região, categoria, combustível)",
+            "lineageTag": "de94fd62-9c3a-4b22-9892-22b3219183b5"
+          },
+          {
+            "name": "Peso Elétricos e Híbridos %",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    CALCULATE([N.º Alugueres Efetivos], aluguer_validos[Combustivel] IN {\"Elétrico\", \"Híbrido\"}),",
+              "    [N.º Alugueres Efetivos]",
+              ")"
+            ],
+            "displayFolder": "6) Mix e comparação (região, categoria, combustível)",
+            "lineageTag": "7be70e36-3721-4146-9b98-898ad70388a2",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Alugueres Longa Duração (≥7 dias)",
+            "expression": [
+              "",
+              "CALCULATE([N.º Alugueres Efetivos], aluguer_validos[Dias] >= 7)"
+            ],
+            "formatString": "0",
+            "displayFolder": "6) Mix e comparação (região, categoria, combustível)",
+            "lineageTag": "c2ffa91f-5b91-4621-ac4f-5a199dc54a6b"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "6eb3cb56-b1c8-42d4-a700-4f86dc525069",
+        "fromTable": "aluguer_validos",
+        "fromColumn": "Data_Levantamento",
+        "toTable": "LocalDateTable_ece50289-59c2-4a35-841e-5ed3f8e4fc2f",
+        "toColumn": "Date",
+        "joinOnDateBehavior": "datePartOnly"
+      },
+      {
+        "name": "8ff6516d-afa6-4b6e-a1bd-5e7fb675c387",
+        "fromTable": "aluguer_validos",
+        "fromColumn": "Data_Devolucao",
+        "toTable": "LocalDateTable_ef9c7768-0ad7-4afc-94b7-5c307619c141",
+        "toColumn": "Date",
+        "joinOnDateBehavior": "datePartOnly"
+      }
+    ],
+    "cultures": [
+      {
+        "name": "pt-PT"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"aluguer_validos\",\"Medidas DAX\"]"
+      },
+      {
+        "name": "__TEdtr",
+        "value": "1"
+      },
+      {
+        "name": "TabularEditor_SerializeOptions",
+        "value": "{\"IgnoreInferredObjects\":true,\"IgnoreInferredProperties\":true,\"IgnoreTimestamps\":true,\"SplitMultilineStrings\":true,\"PrefixFilenames\":false,\"LocalTranslations\":false,\"LocalPerspectives\":false,\"SortArrays\":false,\"LocalRelationships\":false,\"Levels\":[\"Data Sources\",\"Perspectives\",\"Relationships\",\"Roles\",\"Shared Expressions\",\"Tables\",\"Tables/Calculation Items\",\"Tables/Columns\",\"Tables/Hierarchies\",\"Tables/Measures\",\"Tables/Partitions\",\"Translations\",\"Functions\"]}"
+      }
+    ]
+  }
+}

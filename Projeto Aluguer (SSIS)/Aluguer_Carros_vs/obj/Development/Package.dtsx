@@ -11,8 +11,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="44"
-  DTS:VersionGUID="{6DC360A8-FFF6-4C01-97B4-0E6316557F37}">
+  DTS:VersionBuild="45"
+  DTS:VersionGUID="{192109A0-70D1-4557-8863-55A32752B792}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -5674,7 +5674,7 @@ FROM dbo.aluguer_original</property>
         <NodeLayout
           Size="158.4,41.6"
           Id="Package\Tratar e Carregar"
-          TopLeft="299.999983608723,237.466665015353" />
+          TopLeft="287.499984291693,268.666664798392" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Restrição]"
           TopLeft="372.233317169713,115.266666154398">
@@ -5699,30 +5699,18 @@ FROM dbo.aluguer_original</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Restrição 1]"
-          TopLeft="370.466650730703,205.399998860955">
+          TopLeft="368.583317511198,205.399998860955">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="8.73333287802001,32.066666154398"
+              EndConnector="0,63.2666659374371"
               Start="0,0"
-              End="8.73333287802001,24.566666154398">
+              End="0,55.7666659374371">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,12.033333077199" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,12.033333077199"
-                    Point2="0,16.033333077199"
-                    Point3="4,16.033333077199" />
-                  <mssgle:LineSegment
-                    End="4.73333287802001,16.033333077199" />
-                  <mssgle:CubicBezierSegment
-                    Point1="4.73333287802001,16.033333077199"
-                    Point2="8.73333287802001,16.033333077199"
-                    Point3="8.73333287802001,20.033333077199" />
-                  <mssgle:LineSegment
-                    End="8.73333287802001,24.566666154398" />
+                    End="0,55.7666659374371" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5745,7 +5733,7 @@ FROM dbo.aluguer_original</property>
     design-time-name="Package\Carregar Staging">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="171.2,41.6"
           Id="Package\Carregar Staging\OLE DB Destination"
@@ -5773,9 +5761,7 @@ FROM dbo.aluguer_original</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -5800,25 +5786,29 @@ FROM dbo.aluguer_original</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="152,41.6"
-          Id="Package\Tratar e Carregar\OLE DB Source"
-          TopLeft="358.999995544553,60" />
-        <NodeLayout
           Size="179.2,41.6"
           Id="Package\Tratar e Carregar\Validos ou Rejeitados"
           TopLeft="595.999992012978,322.999996080995" />
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\Tratar e Carregar\OLE DB Source"
+          TopLeft="358.999995544553,60" />
         <NodeLayout
           Size="175.2,41.6"
           Id="Package\Tratar e Carregar\Remover Duplicados"
           TopLeft="60,321.999996095896" />
         <NodeLayout
+          Size="107.2,41.6"
+          Id="Package\Tratar e Carregar\Valido"
+          TopLeft="438.99999345839,437.999993473292" />
+        <NodeLayout
           Size="117.6,41.6"
           Id="Package\Tratar e Carregar\Limpeza"
           TopLeft="402.999994888902,181.999998182058" />
         <NodeLayout
-          Size="107.2,41.6"
-          Id="Package\Tratar e Carregar\Valido"
-          TopLeft="438.99999345839,437.999993473292" />
+          Size="122.4,41.6"
+          Id="Package\Tratar e Carregar\Rejeitado"
+          TopLeft="748.99998883903,454.999993219972" />
         <NodeLayout
           Size="108.8,41.6"
           Id="Package\Tratar e Carregar\Motivo"
@@ -5827,10 +5817,6 @@ FROM dbo.aluguer_original</property>
           Size="156,41.6"
           Id="Package\Tratar e Carregar\Data Conversion"
           TopLeft="323.222216423463,318.888885054103" />
-        <NodeLayout
-          Size="122.4,41.6"
-          Id="Package\Tratar e Carregar\Rejeitado"
-          TopLeft="748.99998883903,454.999993219972" />
         <EdgeLayout
           Id="Package\Tratar e Carregar.Paths[Valido]"
           TopLeft="657.066658679645,364.599996080995">
