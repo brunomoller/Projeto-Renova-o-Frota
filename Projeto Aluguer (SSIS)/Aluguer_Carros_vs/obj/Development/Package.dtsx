@@ -11,8 +11,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="54"
-  DTS:VersionGUID="{849E60C9-D2C9-4BF6-997F-33B76AF25465}">
+  DTS:VersionBuild="55"
+  DTS:VersionGUID="{7846AF56-F9CE-4C7D-B695-0B6B9F96E72D}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -5653,25 +5653,25 @@ FROM dbo.aluguer_original</property>
         <NodeLayout
           Size="148,41.6"
           Id="Package\Limpar Staging"
-          TopLeft="299.999983608723,73.6666661543979" />
+          TopLeft="299.999983608723,74.5333328150379" />
         <NodeLayout
           Size="158.4,41.6"
           Id="Package\Tratar e Carregar"
           TopLeft="287.499984291693,268.666664798392" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Restrição]"
-          TopLeft="372.233317169713,115.266666154398">
+          TopLeft="372.233317169713,116.133332815038">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,48.5333327065571"
+              EndConnector="0,47.6666660459171"
               Start="0,0"
-              End="0,41.0333327065571">
+              End="0,40.1666660459171">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,41.0333327065571" />
+                    End="0,40.1666660459171" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
