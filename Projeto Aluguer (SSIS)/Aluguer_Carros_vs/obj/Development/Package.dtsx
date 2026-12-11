@@ -11,8 +11,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="49"
-  DTS:VersionGUID="{2CA06AC8-0F7A-4196-9F9B-B661699A3267}">
+  DTS:VersionBuild="54"
+  DTS:VersionGUID="{849E60C9-D2C9-4BF6-997F-33B76AF25465}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -1324,7 +1324,7 @@
                     <inputColumn
                       refId="Package\Tratar e Carregar\Data Conversion.Inputs[Data Conversion Input].Columns[Regiao_L]"
                       cachedDataType="wstr"
-                      cachedLength="25"
+                      cachedLength="20"
                       cachedName="Regiao_L"
                       lineageId="Package\Tratar e Carregar\Remover Duplicados.Outputs[Sort Output].Columns[Regiao_L]" />
                     <inputColumn
@@ -1409,7 +1409,7 @@
                     <inputColumn
                       refId="Package\Tratar e Carregar\Data Conversion.Inputs[Data Conversion Input].Columns[Motivo]"
                       cachedDataType="wstr"
-                      cachedLength="219"
+                      cachedLength="186"
                       cachedName="Motivo"
                       lineageId="Package\Tratar e Carregar\Remover Duplicados.Outputs[Sort Output].Columns[Motivo]" />
                   </inputColumns>
@@ -1428,7 +1428,7 @@
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      length="255"
+                      length="50"
                       lineageId="Package\Tratar e Carregar\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ID_Aluguer]"
                       name="Copy of ID_Aluguer"
                       truncationRowDisposition="FailComponent">
@@ -1617,7 +1617,7 @@
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      length="255"
+                      length="50"
                       lineageId="Package\Tratar e Carregar\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Combustivel]"
                       name="Copy of Combustivel"
                       truncationRowDisposition="FailComponent">
@@ -2442,13 +2442,13 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">[ISNULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]}) || [LEN]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]})) == 0 || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]})) == "NULL" ? NULL(DT_WSTR,200) : [LOWER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]}))</property>
+                          name="Expression">[ISNULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]}) || [LEN]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]})) == 0 || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]})) == "NULL" || ([LEN]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]})) - [LEN]([REPLACE]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]}),"@",""))) != 1 || ([LEN]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]})) - [LEN]([REPLACE]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]}),".",""))) &lt; 1 ? NULL(DT_WSTR,200) : [LOWER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]}))</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">ISNULL(Email) || LEN(TRIM(Email)) == 0 || UPPER(TRIM(Email)) == "NULL" ? NULL(DT_WSTR,200) : LOWER(TRIM(Email))</property>
+                          name="FriendlyExpression">ISNULL(Email) || LEN(TRIM(Email)) == 0 || UPPER(TRIM(Email)) == "NULL" || (LEN(TRIM(Email)) - LEN(REPLACE(TRIM(Email),"@",""))) != 1 || (LEN(TRIM(Email)) - LEN(REPLACE(TRIM(Email),".",""))) &lt; 1 ? NULL(DT_WSTR,200) : LOWER(TRIM(Email))</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
@@ -2465,13 +2465,13 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">[ISNULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Telefone]}) ? NULL(DT_WSTR,20) : [REPLACE]([REPLACE]([REPLACE](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Telefone]}," ",""),"+351",""),"00351","")</property>
+                          name="Expression">[ISNULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Telefone]}) ? NULL(DT_WSTR,20) : ([LEN]([REPLACE]([REPLACE]([REPLACE]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Telefone]})," ",""),"+351",""),"00351","")) != 9 || [SUBSTRING]([REPLACE]([REPLACE]([REPLACE]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Telefone]})," ",""),"+351",""),"00351",""),1,1) != "9") ? NULL(DT_WSTR,20) : [REPLACE]([REPLACE]([REPLACE]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Telefone]})," ",""),"+351",""),"00351","")</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">ISNULL(Telefone) ? NULL(DT_WSTR,20) : REPLACE(REPLACE(REPLACE(Telefone," ",""),"+351",""),"00351","")</property>
+                          name="FriendlyExpression">ISNULL(Telefone) ? NULL(DT_WSTR,20) : (LEN(REPLACE(REPLACE(REPLACE(TRIM(Telefone)," ",""),"+351",""),"00351","")) != 9 || SUBSTRING(REPLACE(REPLACE(REPLACE(TRIM(Telefone)," ",""),"+351",""),"00351",""),1,1) != "9") ? NULL(DT_WSTR,20) : REPLACE(REPLACE(REPLACE(TRIM(Telefone)," ",""),"+351",""),"00351","")</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
@@ -2479,7 +2479,7 @@
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      length="25"
+                      length="20"
                       lineageId="Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Regiao_L]"
                       name="Regiao_L"
                       truncationRowDisposition="FailComponent">
@@ -2488,13 +2488,13 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">[ISNULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]}) ? NULL(DT_WSTR,25) : ([UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "NORTE" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "REGIÃO NORTE") ? "Norte" : [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "CENTRO" ? "Centro" : ([UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "LISBOA" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "GRANDE LISBOA" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "LISBOA E VALE DO TEJO") ? "Lisboa" : [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "ALENTEJO" ? "Alentejo" : ([UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "ALGARVE" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "ALG.") ? "Algarve" : NULL(DT_WSTR,20)</property>
+                          name="Expression">[ISNULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]}) || [LEN]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == 0 || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "NULL" ? NULL(DT_WSTR,20) : ([UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "NORTE" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "REGIÃO NORTE") ? "Norte" : [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "CENTRO" ? "Centro" : ([UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "LISBOA" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "GRANDE LISBOA" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "LISBOA E VALE DO TEJO") ? "Lisboa" : [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "ALENTEJO" ? "Alentejo" : ([UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "ALGARVE" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Regiao]})) == "ALG.") ? "Algarve" : NULL(DT_WSTR,20)</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">ISNULL(Regiao) ? NULL(DT_WSTR,25) : (UPPER(TRIM(Regiao)) == "NORTE" || UPPER(TRIM(Regiao)) == "REGIÃO NORTE") ? "Norte" : UPPER(TRIM(Regiao)) == "CENTRO" ? "Centro" : (UPPER(TRIM(Regiao)) == "LISBOA" || UPPER(TRIM(Regiao)) == "GRANDE LISBOA" || UPPER(TRIM(Regiao)) == "LISBOA E VALE DO TEJO") ? "Lisboa" : UPPER(TRIM(Regiao)) == "ALENTEJO" ? "Alentejo" : (UPPER(TRIM(Regiao)) == "ALGARVE" || UPPER(TRIM(Regiao)) == "ALG.") ? "Algarve" : NULL(DT_WSTR,20)</property>
+                          name="FriendlyExpression">ISNULL(Regiao) || LEN(TRIM(Regiao)) == 0 || UPPER(TRIM(Regiao)) == "NULL" ? NULL(DT_WSTR,20) : (UPPER(TRIM(Regiao)) == "NORTE" || UPPER(TRIM(Regiao)) == "REGIÃO NORTE") ? "Norte" : UPPER(TRIM(Regiao)) == "CENTRO" ? "Centro" : (UPPER(TRIM(Regiao)) == "LISBOA" || UPPER(TRIM(Regiao)) == "GRANDE LISBOA" || UPPER(TRIM(Regiao)) == "LISBOA E VALE DO TEJO") ? "Lisboa" : UPPER(TRIM(Regiao)) == "ALENTEJO" ? "Alentejo" : (UPPER(TRIM(Regiao)) == "ALGARVE" || UPPER(TRIM(Regiao)) == "ALG.") ? "Algarve" : NULL(DT_WSTR,20)</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
@@ -2669,13 +2669,13 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">[ISNULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Dias]}) ? NULL(DT_I4) : [LEN]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Dias]})) == 0 ? NULL(DT_I4) : (DT_I4)[TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Dias]})</property>
+                          name="Expression">[ISNULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Dias]}) || [LEN]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Dias]})) == 0 ? NULL(DT_I4) : (DT_I4)[TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Dias]})</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">ISNULL(Dias) ? NULL(DT_I4) : LEN(TRIM(Dias)) == 0 ? NULL(DT_I4) : (DT_I4)TRIM(Dias)</property>
+                          name="FriendlyExpression">ISNULL(Dias) || LEN(TRIM(Dias)) == 0 ? NULL(DT_I4) : (DT_I4)TRIM(Dias)</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
@@ -2716,13 +2716,13 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">[ISNULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Seguro]}) ? NULL(DT_WSTR,50) : ([UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Seguro]})) == "BASICO" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Seguro]})) == "BÁSICO") ? "Básico" : [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Seguro]})) == "COMPLETO" ? "Completo" : [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Seguro]})) == "PREMIUM" ? "Premium" : NULL(DT_WSTR,50)</property>
+                          name="Expression">[ISNULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Seguro]}) || [LEN]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Seguro]})) == 0 || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Seguro]})) == "NULL" ? NULL(DT_WSTR,50) : ([UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Seguro]})) == "BASICO" || [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Seguro]})) == "BÁSICO") ? "Básico" : [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Seguro]})) == "COMPLETO" ? "Completo" : [UPPER]([TRIM](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[Seguro]})) == "PREMIUM" ? "Premium" : NULL(DT_WSTR,50)</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">ISNULL(Seguro) ? NULL(DT_WSTR,50) : (UPPER(TRIM(Seguro)) == "BASICO" || UPPER(TRIM(Seguro)) == "BÁSICO") ? "Básico" : UPPER(TRIM(Seguro)) == "COMPLETO" ? "Completo" : UPPER(TRIM(Seguro)) == "PREMIUM" ? "Premium" : NULL(DT_WSTR,50)</property>
+                          name="FriendlyExpression">ISNULL(Seguro) || LEN(TRIM(Seguro)) == 0 || UPPER(TRIM(Seguro)) == "NULL" ? NULL(DT_WSTR,50) : (UPPER(TRIM(Seguro)) == "BASICO" || UPPER(TRIM(Seguro)) == "BÁSICO") ? "Básico" : UPPER(TRIM(Seguro)) == "COMPLETO" ? "Completo" : UPPER(TRIM(Seguro)) == "PREMIUM" ? "Premium" : NULL(DT_WSTR,50)</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
@@ -2877,24 +2877,6 @@
                       cachedName="NIF_L"
                       lineageId="Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[NIF_L]" />
                     <inputColumn
-                      refId="Package\Tratar e Carregar\Motivo.Inputs[Derived Column Input].Columns[Email_L]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="Email_L"
-                      lineageId="Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Email_L]" />
-                    <inputColumn
-                      refId="Package\Tratar e Carregar\Motivo.Inputs[Derived Column Input].Columns[Telefone_L]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="Telefone_L"
-                      lineageId="Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Telefone_L]" />
-                    <inputColumn
-                      refId="Package\Tratar e Carregar\Motivo.Inputs[Derived Column Input].Columns[Regiao_L]"
-                      cachedDataType="wstr"
-                      cachedLength="25"
-                      cachedName="Regiao_L"
-                      lineageId="Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Regiao_L]" />
-                    <inputColumn
                       refId="Package\Tratar e Carregar\Motivo.Inputs[Derived Column Input].Columns[Marca_L]"
                       cachedDataType="wstr"
                       cachedLength="255"
@@ -2988,7 +2970,7 @@
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      length="219"
+                      length="186"
                       lineageId="Package\Tratar e Carregar\Motivo.Outputs[Derived Column Output].Columns[Motivo]"
                       name="Motivo"
                       truncationRowDisposition="FailComponent">
@@ -2997,13 +2979,13 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">([REPLACENULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[ID_Aluguer]},"") == "" ? "ID; " : "") + ([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Cliente_L]},"") == "" ? "Cliente; " : "") + ([LEN]([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[NIF_L]},"")) != 9 ? "NIF; " : ((#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[NIF_L]} == "000000000" || #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[NIF_L]} == "123456789") ? "NIF; " : "")) + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Email_L]}) ? "Email; " : ((([LEN](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Email_L]}) - [LEN]([REPLACE](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Email_L]},"@",""))) == 1 &amp;&amp; ([LEN](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Email_L]}) - [LEN]([REPLACE](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Email_L]},".",""))) &gt;= 1) ? "" : "Email; ")) + ([LEN]([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Telefone_L]},"")) != 9 ? "Telefone; " : ([SUBSTRING](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Telefone_L]},1,1) != "9" ? "Telefone; " : "")) + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Regiao_L]}) ? "Regiao; " : "") + ([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Marca_L]},"") == "" ? "Marca; " : "") + ([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Modelo_L]},"") == "" ? "Modelo; " : "") + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Categoria_L]}) ? "Categoria; " : ((#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Categoria_L]} == "Económico" || #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Categoria_L]} == "Compacto" || #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Categoria_L]} == "SUV" || #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Categoria_L]} == "Premium" || #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Categoria_L]} == "Carrinha") ? "" : "Categoria; ")) + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Combustivel_L]}) ? "Combustivel; " : "") + ([LEN]([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Matricula_L]},"")) != 8 ? "Matricula; " : (([SUBSTRING](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Matricula_L]},3,1) != "-" || [SUBSTRING](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Matricula_L]},6,1) != "-") ? "Matricula; " : "")) + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Levantamento_L]}) ? "DataLevantamento; " : "") + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Devolucao_L]}) ? "DataDevolucao; " : "") + (([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Levantamento_L]}) || [ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Devolucao_L]})) ? "" : ((#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Devolucao_L]} &lt; #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Levantamento_L]} ? "DevolucaoAntesLevantamento; " : "") + ([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Dias_L]},-1) != [DATEDIFF]("dd",#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Levantamento_L]},#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Devolucao_L]}) ? "DiasVsDatas; " : ""))) + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Dias_L]}) ? "Dias; " : (#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Dias_L]} &lt;= 0 ? "Dias; " : "")) + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Preco_Diario_L]}) ? "Preco; " : ((#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Preco_Diario_L]} &lt;= 0 || #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Preco_Diario_L]} &gt; 300) ? "Preco; " : "")) + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Seguro_L]}) ? "Seguro; " : "") + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Forma_Pagamento_L]}) ? "Pagamento; " : "") + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Estado_L]}) ? "Estado; " : "") + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Valor_Total_L]}) ? "ValorTotal; " : (([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Dias_L]}) || [ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Preco_Diario_L]}) || [ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Seguro_L]}) || [ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Estado_L]})) ? "" : ((#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Estado_L]} == "Cancelado" &amp;&amp; #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Valor_Total_L]} == 0) ? "" : ([ABS]((DT_R8)#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Valor_Total_L]} - (DT_R8)#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Dias_L]} * (DT_R8)#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Preco_Diario_L]} * (#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Seguro_L]} == "Básico" ? 1.0 : (#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Seguro_L]} == "Completo" ? 1.12 : 1.25))) &gt; 0.05 ? "ValorTotal; " : ""))))</property>
+                          name="Expression">([REPLACENULL](#{Package\Tratar e Carregar\OLE DB Source.Outputs[OLE DB Source Output].Columns[ID_Aluguer]},"") == "" ? "ID; " : "") + ([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Cliente_L]},"") == "" ? "Cliente; " : "") + ([LEN]([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[NIF_L]},"")) != 9 ? "NIF; " : ((#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[NIF_L]} == "000000000" || #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[NIF_L]} == "123456789") ? "NIF; " : "")) + ([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Marca_L]},"") == "" ? "Marca; " : "") + ([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Modelo_L]},"") == "" ? "Modelo; " : "") + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Categoria_L]}) ? "Categoria; " : ((#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Categoria_L]} == "Económico" || #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Categoria_L]} == "Compacto" || #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Categoria_L]} == "SUV" || #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Categoria_L]} == "Premium" || #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Categoria_L]} == "Carrinha") ? "" : "Categoria; ")) + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Combustivel_L]}) ? "Combustivel; " : "") + ([LEN]([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Matricula_L]},"")) != 8 ? "Matricula; " : (([SUBSTRING](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Matricula_L]},3,1) != "-" || [SUBSTRING](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Matricula_L]},6,1) != "-") ? "Matricula; " : "")) + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Levantamento_L]}) ? "DataLevantamento; " : "") + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Devolucao_L]}) ? "DataDevolucao; " : "") + (([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Levantamento_L]}) || [ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Devolucao_L]})) ? "" : ((#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Devolucao_L]} &lt; #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Levantamento_L]} ? "DevolucaoAntesLevantamento; " : "") + ([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Dias_L]},-1) != [DATEDIFF]("dd",#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Levantamento_L]},#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Data_Devolucao_L]}) ? "DiasVsDatas; " : ""))) + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Dias_L]}) ? "Dias; " : (#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Dias_L]} &lt;= 0 ? "Dias; " : "")) + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Preco_Diario_L]}) ? "Preco; " : ((#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Preco_Diario_L]} &lt;= 0 || #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Preco_Diario_L]} &gt; 300) ? "Preco; " : "")) + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Forma_Pagamento_L]}) ? "Pagamento; " : "") + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Estado_L]}) ? "Estado; " : "") + ([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Valor_Total_L]}) ? "ValorTotal; " : (([ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Dias_L]}) || [ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Preco_Diario_L]}) || [ISNULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Estado_L]})) ? "" : ((#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Estado_L]} == "Cancelado" &amp;&amp; #{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Valor_Total_L]} == 0) ? "" : ([ABS]((DT_R8)#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Valor_Total_L]} - (DT_R8)#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Dias_L]} * (DT_R8)#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Preco_Diario_L]} * ([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Seguro_L]},"Básico") == "Básico" ? 1.0 : ([REPLACENULL](#{Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Seguro_L]},"Básico") == "Completo" ? 1.12 : 1.25))) &gt; 0.05 ? "ValorTotal; " : ""))))</property>
                         <property
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Friendly Expression"
                           expressionType="Notify"
-                          name="FriendlyExpression">(REPLACENULL(ID_Aluguer,"") == "" ? "ID; " : "") + (REPLACENULL(Cliente_L,"") == "" ? "Cliente; " : "") + (LEN(REPLACENULL(NIF_L,"")) != 9 ? "NIF; " : ((NIF_L == "000000000" || NIF_L == "123456789") ? "NIF; " : "")) + (ISNULL(Email_L) ? "Email; " : (((LEN(Email_L) - LEN(REPLACE(Email_L,"@",""))) == 1 &amp;&amp; (LEN(Email_L) - LEN(REPLACE(Email_L,".",""))) &gt;= 1) ? "" : "Email; ")) + (LEN(REPLACENULL(Telefone_L,"")) != 9 ? "Telefone; " : (SUBSTRING(Telefone_L,1,1) != "9" ? "Telefone; " : "")) + (ISNULL(Regiao_L) ? "Regiao; " : "") + (REPLACENULL(Marca_L,"") == "" ? "Marca; " : "") + (REPLACENULL(Modelo_L,"") == "" ? "Modelo; " : "") + (ISNULL(Categoria_L) ? "Categoria; " : ((Categoria_L == "Económico" || Categoria_L == "Compacto" || Categoria_L == "SUV" || Categoria_L == "Premium" || Categoria_L == "Carrinha") ? "" : "Categoria; ")) + (ISNULL(Combustivel_L) ? "Combustivel; " : "") + (LEN(REPLACENULL(Matricula_L,"")) != 8 ? "Matricula; " : ((SUBSTRING(Matricula_L,3,1) != "-" || SUBSTRING(Matricula_L,6,1) != "-") ? "Matricula; " : "")) + (ISNULL(Data_Levantamento_L) ? "DataLevantamento; " : "") + (ISNULL(Data_Devolucao_L) ? "DataDevolucao; " : "") + ((ISNULL(Data_Levantamento_L) || ISNULL(Data_Devolucao_L)) ? "" : ((Data_Devolucao_L &lt; Data_Levantamento_L ? "DevolucaoAntesLevantamento; " : "") + (REPLACENULL(Dias_L,-1) != DATEDIFF("dd",Data_Levantamento_L,Data_Devolucao_L) ? "DiasVsDatas; " : ""))) + (ISNULL(Dias_L) ? "Dias; " : (Dias_L &lt;= 0 ? "Dias; " : "")) + (ISNULL(Preco_Diario_L) ? "Preco; " : ((Preco_Diario_L &lt;= 0 || Preco_Diario_L &gt; 300) ? "Preco; " : "")) + (ISNULL(Seguro_L) ? "Seguro; " : "") + (ISNULL(Forma_Pagamento_L) ? "Pagamento; " : "") + (ISNULL(Estado_L) ? "Estado; " : "") + (ISNULL(Valor_Total_L) ? "ValorTotal; " : ((ISNULL(Dias_L) || ISNULL(Preco_Diario_L) || ISNULL(Seguro_L) || ISNULL(Estado_L)) ? "" : ((Estado_L == "Cancelado" &amp;&amp; Valor_Total_L == 0) ? "" : (ABS((DT_R8)Valor_Total_L - (DT_R8)Dias_L * (DT_R8)Preco_Diario_L * (Seguro_L == "Básico" ? 1.0 : (Seguro_L == "Completo" ? 1.12 : 1.25))) &gt; 0.05 ? "ValorTotal; " : ""))))</property>
+                          name="FriendlyExpression">(REPLACENULL(ID_Aluguer,"") == "" ? "ID; " : "") + (REPLACENULL(Cliente_L,"") == "" ? "Cliente; " : "") + (LEN(REPLACENULL(NIF_L,"")) != 9 ? "NIF; " : ((NIF_L == "000000000" || NIF_L == "123456789") ? "NIF; " : "")) + (REPLACENULL(Marca_L,"") == "" ? "Marca; " : "") + (REPLACENULL(Modelo_L,"") == "" ? "Modelo; " : "") + (ISNULL(Categoria_L) ? "Categoria; " : ((Categoria_L == "Económico" || Categoria_L == "Compacto" || Categoria_L == "SUV" || Categoria_L == "Premium" || Categoria_L == "Carrinha") ? "" : "Categoria; ")) + (ISNULL(Combustivel_L) ? "Combustivel; " : "") + (LEN(REPLACENULL(Matricula_L,"")) != 8 ? "Matricula; " : ((SUBSTRING(Matricula_L,3,1) != "-" || SUBSTRING(Matricula_L,6,1) != "-") ? "Matricula; " : "")) + (ISNULL(Data_Levantamento_L) ? "DataLevantamento; " : "") + (ISNULL(Data_Devolucao_L) ? "DataDevolucao; " : "") + ((ISNULL(Data_Levantamento_L) || ISNULL(Data_Devolucao_L)) ? "" : ((Data_Devolucao_L &lt; Data_Levantamento_L ? "DevolucaoAntesLevantamento; " : "") + (REPLACENULL(Dias_L,-1) != DATEDIFF("dd",Data_Levantamento_L,Data_Devolucao_L) ? "DiasVsDatas; " : ""))) + (ISNULL(Dias_L) ? "Dias; " : (Dias_L &lt;= 0 ? "Dias; " : "")) + (ISNULL(Preco_Diario_L) ? "Preco; " : ((Preco_Diario_L &lt;= 0 || Preco_Diario_L &gt; 300) ? "Preco; " : "")) + (ISNULL(Forma_Pagamento_L) ? "Pagamento; " : "") + (ISNULL(Estado_L) ? "Estado; " : "") + (ISNULL(Valor_Total_L) ? "ValorTotal; " : ((ISNULL(Dias_L) || ISNULL(Preco_Diario_L) || ISNULL(Estado_L)) ? "" : ((Estado_L == "Cancelado" &amp;&amp; Valor_Total_L == 0) ? "" : (ABS((DT_R8)Valor_Total_L - (DT_R8)Dias_L * (DT_R8)Preco_Diario_L * (REPLACENULL(Seguro_L,"Básico") == "Básico" ? 1.0 : (REPLACENULL(Seguro_L,"Básico") == "Completo" ? 1.12 : 1.25))) &gt; 0.05 ? "ValorTotal; " : ""))))</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -3760,7 +3742,7 @@ FROM dbo.aluguer_original</property>
                     <inputColumn
                       refId="Package\Tratar e Carregar\Rejeitado.Inputs[OLE DB Destination Input].Columns[Motivo]"
                       cachedDataType="wstr"
-                      cachedLength="219"
+                      cachedLength="186"
                       cachedName="Motivo"
                       externalMetadataColumnId="Package\Tratar e Carregar\Rejeitado.Inputs[OLE DB Destination Input].ExternalColumns[Motivo]"
                       lineageId="Package\Tratar e Carregar\Remover Duplicados.Outputs[Sort Output].Columns[Motivo]" />
@@ -4327,7 +4309,7 @@ FROM dbo.aluguer_original</property>
                     <inputColumn
                       refId="Package\Tratar e Carregar\Remover Duplicados.Inputs[Sort Input].Columns[Regiao_L]"
                       cachedDataType="wstr"
-                      cachedLength="25"
+                      cachedLength="20"
                       cachedName="Regiao_L"
                       lineageId="Package\Tratar e Carregar\Limpeza.Outputs[Derived Column Output].Columns[Regiao_L]">
                       <properties>
@@ -4564,7 +4546,7 @@ FROM dbo.aluguer_original</property>
                     <inputColumn
                       refId="Package\Tratar e Carregar\Remover Duplicados.Inputs[Sort Input].Columns[Motivo]"
                       cachedDataType="wstr"
-                      cachedLength="219"
+                      cachedLength="186"
                       cachedName="Motivo"
                       lineageId="Package\Tratar e Carregar\Motivo.Outputs[Derived Column Output].Columns[Motivo]">
                       <properties>
@@ -4931,7 +4913,7 @@ FROM dbo.aluguer_original</property>
                     <outputColumn
                       refId="Package\Tratar e Carregar\Remover Duplicados.Outputs[Sort Output].Columns[Regiao_L]"
                       dataType="wstr"
-                      length="25"
+                      length="20"
                       lineageId="Package\Tratar e Carregar\Remover Duplicados.Outputs[Sort Output].Columns[Regiao_L]"
                       name="Regiao_L">
                       <properties>
@@ -5128,7 +5110,7 @@ FROM dbo.aluguer_original</property>
                     <outputColumn
                       refId="Package\Tratar e Carregar\Remover Duplicados.Outputs[Sort Output].Columns[Motivo]"
                       dataType="wstr"
-                      length="219"
+                      length="186"
                       lineageId="Package\Tratar e Carregar\Remover Duplicados.Outputs[Sort Output].Columns[Motivo]"
                       name="Motivo">
                       <properties>
@@ -5269,7 +5251,7 @@ FROM dbo.aluguer_original</property>
                     <inputColumn
                       refId="Package\Tratar e Carregar\Valido.Inputs[OLE DB Destination Input].Columns[Regiao_L]"
                       cachedDataType="wstr"
-                      cachedLength="25"
+                      cachedLength="20"
                       cachedName="Regiao_L"
                       externalMetadataColumnId="Package\Tratar e Carregar\Valido.Inputs[OLE DB Destination Input].ExternalColumns[Regiao]"
                       lineageId="Package\Tratar e Carregar\Remover Duplicados.Outputs[Sort Output].Columns[Regiao_L]" />
@@ -5518,7 +5500,7 @@ FROM dbo.aluguer_original</property>
                     <inputColumn
                       refId="Package\Tratar e Carregar\Validos ou Rejeitados.Inputs[Conditional Split Input].Columns[Motivo]"
                       cachedDataType="wstr"
-                      cachedLength="219"
+                      cachedLength="186"
                       cachedName="Motivo"
                       lineageId="Package\Tratar e Carregar\Remover Duplicados.Outputs[Sort Output].Columns[Motivo]" />
                   </inputColumns>
@@ -5734,7 +5716,7 @@ FROM dbo.aluguer_original</property>
     design-time-name="Package\Carregar Staging">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="171.2,41.6"
           Id="Package\Carregar Staging\OLE DB Destination"
@@ -5762,7 +5744,9 @@ FROM dbo.aluguer_original</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -5787,9 +5771,9 @@ FROM dbo.aluguer_original</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="179.2,41.6"
-          Id="Package\Tratar e Carregar\Validos ou Rejeitados"
-          TopLeft="609.999991804362,330.999995961786" />
+          Size="156,41.6"
+          Id="Package\Tratar e Carregar\Data Conversion"
+          TopLeft="358.222215901922,326.888884934894" />
         <NodeLayout
           Size="152,41.6"
           Id="Package\Tratar e Carregar\OLE DB Source"
@@ -5803,107 +5787,71 @@ FROM dbo.aluguer_original</property>
           Id="Package\Tratar e Carregar\Valido"
           TopLeft="523.999992191791,451.999993264676" />
         <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\Tratar e Carregar\Validos ou Rejeitados"
+          TopLeft="609.999991804362,331.999995946884" />
+        <NodeLayout
           Size="117.6,41.6"
           Id="Package\Tratar e Carregar\Limpeza"
-          TopLeft="381.999995201826,187.999998092651" />
-        <NodeLayout
-          Size="122.4,41.6"
-          Id="Package\Tratar e Carregar\Rejeitado"
-          TopLeft="748.99998883903,454.999993219972" />
+          TopLeft="380.148143451155,189.925924005184" />
         <NodeLayout
           Size="108.8,41.6"
           Id="Package\Tratar e Carregar\Motivo"
           TopLeft="124.999999031425,180.999998196959" />
         <NodeLayout
-          Size="156,41.6"
-          Id="Package\Tratar e Carregar\Data Conversion"
-          TopLeft="358.222215901922,326.888884934894" />
+          Size="122.4,41.6"
+          Id="Package\Tratar e Carregar\Rejeitado"
+          TopLeft="748.99998883903,454.999993219972" />
         <EdgeLayout
           Id="Package\Tratar e Carregar.Paths[Valido]"
-          TopLeft="671.066658471029,372.599995961786">
+          TopLeft="671.066658471029,373.599995946884">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-93.4666662792373,79.3999973028901"
+              EndConnector="-93.4666662792373,78.3999973177912"
               Start="0,0"
-              End="-93.4666662792373,71.8999973028901">
+              End="-93.4666662792373,70.8999973177912">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,28.1815918271891" />
+                    End="0,27.7762820987154" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,28.1815918271891"
-                    Point2="0,32.1815918271891"
-                    Point3="-4,32.1815918271891" />
+                    Point1="0,27.7762820987154"
+                    Point2="0,31.7762820987154"
+                    Point3="-4,31.7762820987154" />
                   <mssgle:LineSegment
-                    End="-89.4666662792373,32.1815918271891" />
+                    End="-89.4666662792373,31.7762820987154" />
                   <mssgle:CubicBezierSegment
-                    Point1="-89.4666662792373,32.1815918271891"
-                    Point2="-93.4666662792373,32.1815918271891"
-                    Point3="-93.4666662792373,36.1815918271891" />
+                    Point1="-89.4666662792373,31.7762820987154"
+                    Point2="-93.4666662792373,31.7762820987154"
+                    Point3="-93.4666662792373,35.7762820987154" />
                   <mssgle:LineSegment
-                    End="-93.4666662792373,71.8999973028901" />
+                    End="-93.4666662792373,70.8999973177912" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-60.9935479833687,37.1815918271891,28.5204296875,9.7490234375"
+              BoundingBox="-60.9935479833687,36.7762820987154,28.5204296875,9.7490234375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Tratar e Carregar.Paths[Rejeitado]"
-          TopLeft="728.133325137695,372.599995961786">
+          Id="Package\Tratar e Carregar.Paths[Sort Output]"
+          TopLeft="268.199999508262,347.244440485593">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="82.0666637013348,82.3999972581864"
+              EndConnector="90.0222163936607,0"
               Start="0,0"
-              End="82.0666637013348,74.8999972581864">
+              End="82.5222163936607,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,29.3975210126101" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,29.3975210126101"
-                    Point2="0,33.3975210126101"
-                    Point3="4,33.3975210126101" />
-                  <mssgle:LineSegment
-                    End="78.0666637013348,33.3975210126101" />
-                  <mssgle:CubicBezierSegment
-                    Point1="78.0666637013348,33.3975210126101"
-                    Point2="82.0666637013348,33.3975210126101"
-                    Point3="82.0666637013348,37.3975210126101" />
-                  <mssgle:LineSegment
-                    End="82.0666637013348,74.8999972581864" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="19.8463006006674,38.3975210126101,42.3740625,11.6630859375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Tratar e Carregar.Paths[OLE DB Source Output]"
-          TopLeft="440.399995335937,95.600000089407">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,92.3999980032441"
-              Start="0,0"
-              End="0,84.8999980032441">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,84.8999980032441" />
+                    End="82.5222163936607,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5913,19 +5861,55 @@ FROM dbo.aluguer_original</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Tratar e Carregar.Paths[Derived Column Output]"
-          TopLeft="381.999995201826,205.299998144805">
+          Id="Package\Tratar e Carregar.Paths[Rejeitado]"
+          TopLeft="728.133325137695,373.599995946884">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-148.199996170402,0"
+              EndConnector="82.0666637013348,81.3999972730875"
               Start="0,0"
-              End="-140.699996170402,0">
+              End="82.0666637013348,73.8999972730875">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="-140.699996170402,0" />
+                    End="0,28.9922112841364" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.9922112841364"
+                    Point2="0,32.9922112841364"
+                    Point3="4,32.9922112841364" />
+                  <mssgle:LineSegment
+                    End="78.0666637013348,32.9922112841364" />
+                  <mssgle:CubicBezierSegment
+                    Point1="78.0666637013348,32.9922112841364"
+                    Point2="82.0666637013348,32.9922112841364"
+                    Point3="82.0666637013348,36.9922112841364" />
+                  <mssgle:LineSegment
+                    End="82.0666637013348,73.8999972730875" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="19.8463006006674,37.9922112841364,42.3740625,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Tratar e Carregar.Paths[OLE DB Source Output]"
+          TopLeft="439.474069460601,95.600000089407">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,94.3259239157772"
+              Start="0,0"
+              End="0,86.8259239157772">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,86.8259239157772" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5957,19 +5941,31 @@ FROM dbo.aluguer_original</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Tratar e Carregar.Paths[Sort Output]"
-          TopLeft="268.199999508262,347.244440485593">
+          Id="Package\Tratar e Carregar.Paths[Derived Column Output]"
+          TopLeft="380.148143451155,210.725924005184">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="90.0222163936607,0"
+              EndConnector="-146.34814441973,-8.92592580822523"
               Start="0,0"
-              End="82.5222163936607,0">
+              End="-138.84814441973,-8.92592580822523">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="82.5222163936607,0" />
+                    End="-69.174072209865,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-69.174072209865,0"
+                    Point2="-73.174072209865,0"
+                    Point3="-73.174072209865,-4" />
+                  <mssgle:LineSegment
+                    End="-73.174072209865,-4.92592580822523" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-73.174072209865,-4.92592580822523"
+                    Point2="-73.174072209865,-8.92592580822523"
+                    Point3="-77.174072209865,-8.92592580822523" />
+                  <mssgle:LineSegment
+                    End="-138.84814441973,-8.92592580822523" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5980,7 +5976,7 @@ FROM dbo.aluguer_original</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Tratar e Carregar.Paths[Data Conversion Output]"
-          TopLeft="514.222215901922,349.74444044834">
+          TopLeft="514.222215901922,350.244440440889">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"

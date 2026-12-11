@@ -12,9 +12,9 @@
     "dataSources": [
       {
         "name": "ETL_Aluguer",
-        "connectionString": "Provider=SQLNCLI11;Data Source=localhost;Initial Catalog=ETL_Aluguer;Integrated Security=SSPI;",
+        "connectionString": "Data Source=localhost;Initial Catalog=ETL_Aluguer;Integrated Security=True\n",
         "impersonationMode": "impersonateServiceAccount",
-        "provider": "SQLNCLI11"
+        "provider": "System.Data.SqlClient"
       }
     ],
     "tables": [
@@ -213,9 +213,9 @@
             ]
           },
           {
-            "name": "Preco_Dia",
+            "name": "Preco_Diario",
             "dataType": "decimal",
-            "sourceColumn": "Preco_Dia",
+            "sourceColumn": "Preco_Diario",
             "formatString": "#,0.###############\\ \"€\";-#,0.###############\\ \"€\";#,0.###############\\ \"€\"",
             "lineageTag": "b430ceb1-fb5a-47ae-bc27-1643444f490b",
             "summarizeBy": "sum",
@@ -1076,7 +1076,7 @@
               "",
               "SUMX(",
               "    FILTER(aluguer_validos, aluguer_validos[Estado] <> \"Cancelado\"),",
-              "    aluguer_validos[Dias] * aluguer_validos[Preco_Dia]",
+              "    aluguer_validos[Dias] * 'aluguer_validos'[Preco_Diario]",
               ")"
             ],
             "formatString": "#,0.###############\\ \"€\";-#,0.###############\\ \"€\";#,0.###############\\ \"€\"",

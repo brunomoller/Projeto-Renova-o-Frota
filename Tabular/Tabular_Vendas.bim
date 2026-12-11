@@ -12,10 +12,10 @@
     "valueFilterBehavior": "independent",
     "dataSources": [
       {
-        "name": "ETL_Vendas",
-        "connectionString": "Provider=SQLNCLI11;Data Source=localhost;Initial Catalog=ETL_Vendas;Integrated Security=SSPI;",
+        "name": "ETL_Carros",
+        "connectionString": "Data Source=localhost;Initial Catalog=ETL_Carros;Integrated Security=True\n",
         "impersonationMode": "impersonateServiceAccount",
-        "provider": "SQLNCLI11"
+        "provider": "System.Data.SqlClient"
       }
     ],
     "tables": [
@@ -434,8 +434,8 @@
             "name": "Vendas_Validas",
             "source": {
               "type": "query",
-              "query": "SELECT * FROM dbo.[Vendas_Validas]",
-              "dataSource": "ETL_Vendas"
+              "query": "SELECT * FROM Vendas_Validas",
+              "dataSource": "ETL_Carros"
             }
           }
         ],
@@ -664,7 +664,7 @@
             "name": "Coluna1",
             "dataType": "string",
             "isHidden": true,
-            "sourceColumn": "Coluna1",
+            "sourceColumn": "Value",
             "lineageTag": "e088e534-862e-4c0d-bf67-c6d8746a3087",
             "summarizeBy": "none",
             "annotations": [
@@ -681,7 +681,7 @@
             "source": {
               "type": "query",
               "query": "SELECT 1 AS [Dummy]",
-              "dataSource": "ETL_Vendas"
+              "dataSource": "ETL_Carros"
             }
           }
         ],
