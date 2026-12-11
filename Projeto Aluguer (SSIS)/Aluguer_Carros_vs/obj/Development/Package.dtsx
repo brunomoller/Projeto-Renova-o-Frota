@@ -11,8 +11,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="45"
-  DTS:VersionGUID="{192109A0-70D1-4557-8863-55A32752B792}">
+  DTS:VersionBuild="49"
+  DTS:VersionGUID="{2CA06AC8-0F7A-4196-9F9B-B661699A3267}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -210,6 +210,7 @@
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[LocalHost.ETL_Aluguer]"
       DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
       DTS:DTSID="{061FDC4D-7DCE-4353-B16C-733A5D8B203C}"
       DTS:ObjectName="LocalHost.ETL_Aluguer">
       <DTS:ObjectData>
@@ -5788,23 +5789,23 @@ FROM dbo.aluguer_original</property>
         <NodeLayout
           Size="179.2,41.6"
           Id="Package\Tratar e Carregar\Validos ou Rejeitados"
-          TopLeft="595.999992012978,322.999996080995" />
+          TopLeft="609.999991804362,330.999995961786" />
         <NodeLayout
           Size="152,41.6"
           Id="Package\Tratar e Carregar\OLE DB Source"
-          TopLeft="358.999995544553,60" />
+          TopLeft="363.999995470047,54.000000089407" />
         <NodeLayout
           Size="175.2,41.6"
           Id="Package\Tratar e Carregar\Remover Duplicados"
-          TopLeft="60,321.999996095896" />
+          TopLeft="92.9999995082617,325.999996036291" />
         <NodeLayout
           Size="107.2,41.6"
           Id="Package\Tratar e Carregar\Valido"
-          TopLeft="438.99999345839,437.999993473292" />
+          TopLeft="523.999992191791,451.999993264676" />
         <NodeLayout
           Size="117.6,41.6"
           Id="Package\Tratar e Carregar\Limpeza"
-          TopLeft="402.999994888902,181.999998182058" />
+          TopLeft="381.999995201826,187.999998092651" />
         <NodeLayout
           Size="122.4,41.6"
           Id="Package\Tratar e Carregar\Rejeitado"
@@ -5812,165 +5813,97 @@ FROM dbo.aluguer_original</property>
         <NodeLayout
           Size="108.8,41.6"
           Id="Package\Tratar e Carregar\Motivo"
-          TopLeft="140.999998793006,182.999998167157" />
+          TopLeft="124.999999031425,180.999998196959" />
         <NodeLayout
           Size="156,41.6"
           Id="Package\Tratar e Carregar\Data Conversion"
-          TopLeft="323.222216423463,318.888885054103" />
+          TopLeft="358.222215901922,326.888884934894" />
         <EdgeLayout
           Id="Package\Tratar e Carregar.Paths[Valido]"
-          TopLeft="657.066658679645,364.599996080995">
+          TopLeft="671.066658471029,372.599995961786">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-164.466665221254,73.3999973922965"
+              EndConnector="-93.4666662792373,79.3999973028901"
               Start="0,0"
-              End="-164.466665221254,65.8999973922965">
+              End="-93.4666662792373,71.8999973028901">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.7497334563467" />
+                    End="0,28.1815918271891" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,25.7497334563467"
-                    Point2="0,29.7497334563467"
-                    Point3="-4,29.7497334563467" />
+                    Point1="0,28.1815918271891"
+                    Point2="0,32.1815918271891"
+                    Point3="-4,32.1815918271891" />
                   <mssgle:LineSegment
-                    End="-160.466665221254,29.7497334563467" />
+                    End="-89.4666662792373,32.1815918271891" />
                   <mssgle:CubicBezierSegment
-                    Point1="-160.466665221254,29.7497334563467"
-                    Point2="-164.466665221254,29.7497334563467"
-                    Point3="-164.466665221254,33.7497334563467" />
+                    Point1="-89.4666662792373,32.1815918271891"
+                    Point2="-93.4666662792373,32.1815918271891"
+                    Point3="-93.4666662792373,36.1815918271891" />
                   <mssgle:LineSegment
-                    End="-164.466665221254,65.8999973922965" />
+                    End="-93.4666662792373,71.8999973028901" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-96.493547454377,34.7497334563467,28.5204296875,9.7490234375"
+              BoundingBox="-60.9935479833687,37.1815918271891,28.5204296875,9.7490234375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Tratar e Carregar.Paths[Sort Output]"
-          TopLeft="235.2,341.244440574999">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="88.0222164234629,0"
-              Start="0,0"
-              End="80.5222164234629,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="80.5222164234629,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
           Id="Package\Tratar e Carregar.Paths[Rejeitado]"
-          TopLeft="714.133325346311,364.599996080995">
+          TopLeft="728.133325137695,372.599995961786">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="96.066663492719,90.3999971389766"
+              EndConnector="82.0666637013348,82.3999972581864"
               Start="0,0"
-              End="96.066663492719,82.8999971389766">
+              End="82.0666637013348,74.8999972581864">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,32.6399988403994" />
+                    End="0,29.3975210126101" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,32.6399988403994"
-                    Point2="0,36.6399988403994"
-                    Point3="4,36.6399988403994" />
+                    Point1="0,29.3975210126101"
+                    Point2="0,33.3975210126101"
+                    Point3="4,33.3975210126101" />
                   <mssgle:LineSegment
-                    End="92.066663492719,36.6399988403994" />
+                    End="78.0666637013348,33.3975210126101" />
                   <mssgle:CubicBezierSegment
-                    Point1="92.066663492719,36.6399988403994"
-                    Point2="96.066663492719,36.6399988403994"
-                    Point3="96.066663492719,40.6399988403994" />
+                    Point1="78.0666637013348,33.3975210126101"
+                    Point2="82.0666637013348,33.3975210126101"
+                    Point3="82.0666637013348,37.3975210126101" />
                   <mssgle:LineSegment
-                    End="96.066663492719,82.8999971389766" />
+                    End="82.0666637013348,74.8999972581864" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="26.8463004963595,41.6399988403994,42.3740625,11.6630859375"
+              BoundingBox="19.8463006006674,38.3975210126101,42.3740625,11.6630859375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Tratar e Carregar.Paths[OLE DB Source Output]"
-          TopLeft="434.999995544553,101.6">
+          TopLeft="440.399995335937,95.600000089407">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="26.799999344349,80.399998182058"
+              EndConnector="0,92.3999980032441"
               Start="0,0"
-              End="26.799999344349,72.899998182058">
+              End="0,84.8999980032441">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,36.199999091029" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,36.199999091029"
-                    Point2="0,40.199999091029"
-                    Point3="4,40.199999091029" />
-                  <mssgle:LineSegment
-                    End="22.799999344349,40.199999091029" />
-                  <mssgle:CubicBezierSegment
-                    Point1="22.799999344349,40.199999091029"
-                    Point2="26.799999344349,40.199999091029"
-                    Point3="26.799999344349,44.199999091029" />
-                  <mssgle:LineSegment
-                    End="26.799999344349,72.899998182058" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Tratar e Carregar.Paths[Derived Column Output1]"
-          TopLeft="195.399998793006,224.599998167157">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-47.799998793006,97.3999979287385"
-              Start="0,0"
-              End="-47.799998793006,89.8999979287385">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,44.6999989643693" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,44.6999989643693"
-                    Point2="0,48.6999989643693"
-                    Point3="-4,48.6999989643693" />
-                  <mssgle:LineSegment
-                    End="-43.799998793006,48.6999989643693" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-43.799998793006,48.6999989643693"
-                    Point2="-47.799998793006,48.6999989643693"
-                    Point3="-47.799998793006,52.6999989643693" />
-                  <mssgle:LineSegment
-                    End="-47.799998793006,89.8999979287385" />
+                    End="0,84.8999980032441" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5981,18 +5914,62 @@ FROM dbo.aluguer_original</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Tratar e Carregar.Paths[Derived Column Output]"
-          TopLeft="402.999994888902,203.299998174608">
+          TopLeft="381.999995201826,205.299998144805">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-153.199996095896,0"
+              EndConnector="-148.199996170402,0"
               Start="0,0"
-              End="-145.699996095896,0">
+              End="-140.699996170402,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="-145.699996095896,0" />
+                    End="-140.699996170402,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Tratar e Carregar.Paths[Derived Column Output1]"
+          TopLeft="179.999999269843,222.599998196959">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,103.399997839332"
+              Start="0,0"
+              End="0,95.8999978393321">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,95.8999978393321" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Tratar e Carregar.Paths[Sort Output]"
+          TopLeft="268.199999508262,347.244440485593">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="90.0222163936607,0"
+              Start="0,0"
+              End="82.5222163936607,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="82.5222163936607,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6003,18 +5980,18 @@ FROM dbo.aluguer_original</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Tratar e Carregar.Paths[Data Conversion Output]"
-          TopLeft="479.222216423463,341.744440567549">
+          TopLeft="514.222215901922,349.74444044834">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="116.777775589515,0"
+              EndConnector="95.7777759024394,0"
               Start="0,0"
-              End="109.277775589515,0">
+              End="88.2777759024394,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="109.277775589515,0" />
+                    End="88.2777759024394,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
