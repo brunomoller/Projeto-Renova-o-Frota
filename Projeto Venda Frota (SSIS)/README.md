@@ -6,7 +6,7 @@ Projeto de integração de dados em SQL Server + SSIS que junta dois projetos an
 
 Resultado: uma base `ETL_Frota` com uma dimensão de **402 viaturas** e **406 alugueres**, classificando cada carro como *Ativo*, *A vigiar*, *Retirar* ou *Vendido*.
 
-> ⚠️ **Aviso importante:** os ficheiros originais não tinham nenhuma chave em comum. A ligação entre vendas e frota (matrícula) e parte da quilometragem são **simuladas**. Ver [Limitações](#limitações-e-qualidade-dos-dados).
+> ⚠️ **Aviso importante:** os ficheiros originais não tinham nenhuma chave em comum. A ligação entre vendas e frota (matrícula) e parte da quilometragem são **simuladas**.
 
 ---
 
