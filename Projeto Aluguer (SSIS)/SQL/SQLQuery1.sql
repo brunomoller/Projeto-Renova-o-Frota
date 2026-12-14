@@ -81,5 +81,6 @@ GO
 ALTER ROLE [db_datareader] ADD MEMBER [NT Service\MSSQLServerOLAPService];
 GO
 
-select * from aluguer_rejeitados
+USE ETL_Aluguer
+select * from aluguer_validos
 
